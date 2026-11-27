@@ -68,4 +68,27 @@ public class HealthVisitorTests
         Assert.Contains(typeof(F.Boss), visited);
         Assert.All(methods, m => Assert.Equal("Visit", m.Name));
     }
+
+    [Fact(DisplayName = "With one visit for five classes, the visitor tests the type of Manager and casts")]
+    public void TheTypeTestComesBack()
+    {
+        var code = Printed.CodeOf("Factory/HealthVisitor.cs");
+
+        Assert.Equal(1, Printed.CountOf(code, @"is Manager\b"));          // one type test
+        Assert.Equal(1, Printed.CountOf(code, @"\(Manager\)employee"));  // and one cast
+    }
+
+    [Fact(DisplayName = "Department gives where a manager works; the department managed has no public member, and Employee has public setters")]
+    public void WhatTheClassesShow()
+    {
+        var metin = new F.Manager(4, "Metin", 14, "Production", "Quality");
+        Assert.Equal("Production", metin.Department);   // where the manager works
+        Assert.DoesNotContain(typeof(F.Manager).GetMembers(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance),
+            m => m.Name.Contains("Managed", StringComparison.OrdinalIgnoreCase));
+
+        foreach (var name in new[] { "No", "Name", "Year", "Department" })
+        {
+            Assert.True(typeof(F.Employee).GetProperty(name)!.SetMethod!.IsPublic, name);
+        }
+    }
 }
