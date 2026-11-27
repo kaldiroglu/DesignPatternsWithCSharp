@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.State.Order.Problem;
+using dev.kaldiroglu.State.Order.Problem.Switching;
+namespace dev.kaldiroglu.State.Order.Problem.EnumStates;
 
 /// <summary>
 /// Stage three: enum constants. After three failed deliveries the parcel goes back to the
@@ -9,7 +10,7 @@ namespace dev.kaldiroglu.State.Order.Problem;
 /// Run it with
 /// <c>dotnet run --project src/State.Demo -- order-problem-stage-three</c>.
 /// </remarks>
-public static class StageThreeMain
+public static class Main
 {
     public static void Run()
     {

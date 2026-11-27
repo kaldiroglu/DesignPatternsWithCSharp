@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.State.Order.Problem;
+namespace dev.kaldiroglu.State.Order.Problem.Switching;
 
 /// <summary>
 /// Stage two's statuses. One field, so an order has exactly one of them.

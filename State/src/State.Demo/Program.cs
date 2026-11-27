@@ -2,10 +2,10 @@
 // problem and solution both have a SecondShipmentMain, and several
 // namespaces share a name with their main class (Order, Door, Person).
 // Aliases name them apart.
-using OrderProblemStageOneMain = dev.kaldiroglu.State.Order.Problem.StageOneMain;
-using OrderProblemStageTwoMain = dev.kaldiroglu.State.Order.Problem.StageTwoMain;
-using OrderProblemStageThreeMain = dev.kaldiroglu.State.Order.Problem.StageThreeMain;
-using OrderProblemSecondShipmentMain = dev.kaldiroglu.State.Order.Problem.SecondShipmentMain;
+using OrderProblemStageOneMain = dev.kaldiroglu.State.Order.Problem.Flags.Main;
+using OrderProblemStageTwoMain = dev.kaldiroglu.State.Order.Problem.Switching.Main;
+using OrderProblemStageThreeMain = dev.kaldiroglu.State.Order.Problem.EnumStates.Main;
+using OrderProblemSecondShipmentMain = dev.kaldiroglu.State.Order.Problem.EnumStates.SecondShipmentMain;
 using OrderRefusedRequestMain = dev.kaldiroglu.State.Order.Solution.RefusedRequestMain;
 using OrderSecondShipmentMain = dev.kaldiroglu.State.Order.Solution.SecondShipmentMain;
 using OrderSideBySideMain = dev.kaldiroglu.State.Order.Solution.SideBySideMain;

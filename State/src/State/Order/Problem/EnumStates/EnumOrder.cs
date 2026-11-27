@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.State.Order.Problem;
+using dev.kaldiroglu.State.Order.Problem.Switching;
+namespace dev.kaldiroglu.State.Order.Problem.EnumStates;
 
 /// <summary>
 /// Stage three's order. It forwards every request to its <see cref="OrderStatus"/> constant,

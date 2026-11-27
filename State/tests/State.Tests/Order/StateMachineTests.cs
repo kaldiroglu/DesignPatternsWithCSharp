@@ -4,7 +4,9 @@ using Xunit;
 
 namespace dev.kaldiroglu.State.Tests.Order;
 
-using dev.kaldiroglu.State.Order.Problem;
+using dev.kaldiroglu.State.Order.Problem.EnumStates;
+using dev.kaldiroglu.State.Order.Problem.Flags;
+using dev.kaldiroglu.State.Order.Problem.Switching;
 using dev.kaldiroglu.State.Order.Solution;
 using OrderContext = global::dev.kaldiroglu.State.Order.Solution.Order;
 
@@ -130,7 +132,7 @@ public class StateMachineTests
     [Fact]
     public void EachMethodIsOneColumn()
     {
-        var code = Printed.CodeOf("Order/Problem/SwitchingOrder.cs");
+        var code = Printed.CodeOf("Order/Problem/Switching/SwitchingOrder.cs");
         var methods = Regex.Matches(code,
             @"public void (\w+)\([^)]*\)\s*\{\s*status = status switch\s*\{(.*?)\};",
             RegexOptions.Singleline);

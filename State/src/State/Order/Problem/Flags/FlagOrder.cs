@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.State.Order.Problem;
+namespace dev.kaldiroglu.State.Order.Problem.Flags;
 
 /// <summary>
 /// Stage one: <b>the order's status is four boolean flags.</b>

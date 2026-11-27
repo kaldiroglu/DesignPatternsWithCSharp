@@ -3,7 +3,9 @@ using Xunit;
 
 namespace dev.kaldiroglu.State.Tests.Order;
 
-using dev.kaldiroglu.State.Order.Problem;
+using dev.kaldiroglu.State.Order.Problem.EnumStates;
+using dev.kaldiroglu.State.Order.Problem.Flags;
+using dev.kaldiroglu.State.Order.Problem.Switching;
 
 /// <summary>
 /// The three designs of Part 1: flags, a switch, and status objects. Every figure the Part 1
@@ -73,7 +75,7 @@ public class ProblemTests
     [Fact]
     public void SwitchesHaveNoDefault()
     {
-        var code = Printed.CodeOf(Source + "SwitchingOrder.cs");
+        var code = Printed.CodeOf(Source + "Switching/SwitchingOrder.cs");
 
         // Pay, Ship, Deliver and Cancel each switch on the status, with a switch expression,
         // "status switch".
@@ -201,20 +203,20 @@ public class ProblemTests
     public void StageOneMainOutput()
     {
         Assert.Equal(["Stage one, four flags:   [paid, shipped TR-1, delivered]"],
-            Printed.By(StageOneMain.Run));
+            Printed.By(global::dev.kaldiroglu.State.Order.Problem.Flags.Main.Run));
     }
 
     [Fact]
     public void StageTwoMainOutput()
     {
         Assert.Equal(["Stage two, one switch:   cannot cancel a shipped order"],
-            Printed.By(StageTwoMain.Run));
+            Printed.By(global::dev.kaldiroglu.State.Order.Problem.Switching.Main.Run));
     }
 
     [Fact]
     public void StageThreeMainOutput()
     {
-        var lines = Printed.By(StageThreeMain.Run);
+        var lines = Printed.By(global::dev.kaldiroglu.State.Order.Problem.EnumStates.Main.Run);
 
         Assert.Equal([
             "Stage three, first shipment:  [paid, shipped TR-1, delivery attempt 1 failed, "

@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.State.Order.Problem;
+using dev.kaldiroglu.State.Order.Problem.Switching;
+namespace dev.kaldiroglu.State.Order.Problem.EnumStates;
 
 /// <summary>
 /// The problem with stage three: the parcel is shipped again and fails five times. The count

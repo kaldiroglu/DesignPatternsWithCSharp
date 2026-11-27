@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.State.Order.Problem;
+namespace dev.kaldiroglu.State.Order.Problem.EnumStates;
 
 /// <summary>
 /// The first shipment of stage three: paid, shipped as TR-1, and three failed delivery

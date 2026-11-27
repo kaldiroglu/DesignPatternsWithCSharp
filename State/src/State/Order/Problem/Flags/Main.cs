@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.State.Order.Problem;
+namespace dev.kaldiroglu.State.Order.Problem.Flags;
 
 /// <summary>
 /// Stage one: four flags. An order is paid, shipped and delivered.
@@ -7,7 +7,7 @@ namespace dev.kaldiroglu.State.Order.Problem;
 /// Run it with
 /// <c>dotnet run --project src/State.Demo -- order-problem-stage-one</c>.
 /// </remarks>
-public static class StageOneMain
+public static class Main
 {
     public static void Run()
     {

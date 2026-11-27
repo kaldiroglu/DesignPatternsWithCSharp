@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.State.Order.Problem;
+namespace dev.kaldiroglu.State.Order.Problem.Switching;
 
 /// <summary>
 /// Stage two: <b>one status field, and a switch on it in every method.</b>

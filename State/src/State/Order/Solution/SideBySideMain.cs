@@ -1,4 +1,6 @@
-using dev.kaldiroglu.State.Order.Problem;
+using dev.kaldiroglu.State.Order.Problem.EnumStates;
+using dev.kaldiroglu.State.Order.Problem.Flags;
+using dev.kaldiroglu.State.Order.Problem.Switching;
 
 namespace dev.kaldiroglu.State.Order.Solution;
 

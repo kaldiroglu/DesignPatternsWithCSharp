@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.State.Order.Problem;
+namespace dev.kaldiroglu.State.Order.Problem.EnumStates;
 
 /// <summary>
 /// Stage three: <b>each status is an enum constant with its own behavior.</b>
