@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Visitor.Checkout.Problem;
+namespace dev.kaldiroglu.Visitor.Checkout.Problem.Common;
 
 /// <summary>
 /// Added by the catalog team after checkout was written. A gift card carries no tax — the

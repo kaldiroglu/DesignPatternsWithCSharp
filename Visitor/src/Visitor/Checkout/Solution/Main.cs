@@ -14,21 +14,21 @@ public static class Main
 {
     public static void Run()
     {
-        List<Problem.IItem> three =
+        List<Problem.Common.IItem> three =
         [
-            new Problem.Book("Novel", 40),
-            new Problem.Food("Coffee", 100),
-            new Problem.Electronics("Headphones", 500)
+            new Problem.Common.Book("Novel", 40),
+            new Problem.Common.Food("Coffee", 100),
+            new Problem.Common.Electronics("Headphones", 500)
         ];
-        List<Problem.IItem> four = new(three) { new Problem.GiftCard("Gift card", 100) };
+        List<Problem.Common.IItem> four = new(three) { new Problem.Common.GiftCard("Gift card", 100) };
 
         Console.WriteLine("Three items, correct tax 103");
-        Console.WriteLine("  overloads:  tax " + new Problem.OverloadedTax().Total(three));
-        Console.WriteLine("  type tests: tax " + new Problem.TypeTestTax().Total(three));
+        Console.WriteLine("  overloads:  tax " + new Problem.Overloads.OverloadedTax().Total(three));
+        Console.WriteLine("  type tests: tax " + new Problem.TypeTests.TypeTestTax().Total(three));
 
         Console.WriteLine("A gift card is added, correct tax 103, correct shipping 50");
-        Console.WriteLine("  type tests: tax " + new Problem.TypeTestTax().Total(four)
-                + ", shipping " + new Problem.TypeTestShipping().Total(four));
+        Console.WriteLine("  type tests: tax " + new Problem.TypeTests.TypeTestTax().Total(four)
+                + ", shipping " + new Problem.TypeTests.TypeTestShipping().Total(four));
 
         var checkout = new Checkout(
         [

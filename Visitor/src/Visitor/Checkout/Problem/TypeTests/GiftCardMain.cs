@@ -1,4 +1,6 @@
-namespace dev.kaldiroglu.Visitor.Checkout.Problem;
+using dev.kaldiroglu.Visitor.Checkout.Problem.Common;
+
+namespace dev.kaldiroglu.Visitor.Checkout.Problem.TypeTests;
 
 /// <summary>
 /// Stage three after a gift card is added. The gift card falls into the else branch, so it

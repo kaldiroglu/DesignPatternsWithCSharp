@@ -1,4 +1,6 @@
-namespace dev.kaldiroglu.Visitor.Checkout.Problem;
+using dev.kaldiroglu.Visitor.Checkout.Problem.Common;
+
+namespace dev.kaldiroglu.Visitor.Checkout.Problem.Overloads;
 
 /// <summary>
 /// Stage two: one class for the tax, with one method per kind of item.

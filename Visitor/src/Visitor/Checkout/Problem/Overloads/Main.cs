@@ -1,4 +1,6 @@
-namespace dev.kaldiroglu.Visitor.Checkout.Problem;
+using dev.kaldiroglu.Visitor.Checkout.Problem.Common;
+
+namespace dev.kaldiroglu.Visitor.Checkout.Problem.Overloads;
 
 /// <summary>
 /// Stage two: one tax class with an overload for each kind. First each item is held as its own
@@ -10,7 +12,7 @@ namespace dev.kaldiroglu.Visitor.Checkout.Problem;
 /// Run it with
 /// <c>dotnet run --project src/Visitor.Demo -- checkout-problem-stage-two</c>.
 /// </remarks>
-public static class StageTwoMain
+public static class Main
 {
     public static void Run()
     {

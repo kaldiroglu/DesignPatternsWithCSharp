@@ -1,4 +1,6 @@
-namespace dev.kaldiroglu.Visitor.Checkout.Problem;
+using dev.kaldiroglu.Visitor.Checkout.Problem.Common;
+
+namespace dev.kaldiroglu.Visitor.Checkout.Problem.TypeTests;
 
 /// <summary>Stage three again, for shipping: the same chain of type tests, with the same last branch.</summary>
 public sealed class TypeTestShipping

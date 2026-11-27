@@ -3,9 +3,9 @@
 // always reached through these aliases too.
 using CheckoutMain = dev.kaldiroglu.Visitor.Checkout.Solution.Main;
 using CheckoutMethodsMain = dev.kaldiroglu.Visitor.Checkout.Problem.Methods.Main;
-using CheckoutStageTwoMain = dev.kaldiroglu.Visitor.Checkout.Problem.StageTwoMain;
-using CheckoutStageThreeMain = dev.kaldiroglu.Visitor.Checkout.Problem.StageThreeMain;
-using CheckoutGiftCardMain = dev.kaldiroglu.Visitor.Checkout.Problem.GiftCardMain;
+using CheckoutStageTwoMain = dev.kaldiroglu.Visitor.Checkout.Problem.Overloads.Main;
+using CheckoutStageThreeMain = dev.kaldiroglu.Visitor.Checkout.Problem.TypeTests.Main;
+using CheckoutGiftCardMain = dev.kaldiroglu.Visitor.Checkout.Problem.TypeTests.GiftCardMain;
 using CheckoutModernMain = dev.kaldiroglu.Visitor.Checkout.Modern.Main;
 using GofProblemMain = dev.kaldiroglu.Visitor.Gof.Problem.Main;
 using GofSolutionMain = dev.kaldiroglu.Visitor.Gof.Solution.Main;

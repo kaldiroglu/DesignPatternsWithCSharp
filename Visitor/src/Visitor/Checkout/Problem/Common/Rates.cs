@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Visitor.Checkout.Problem;
+namespace dev.kaldiroglu.Visitor.Checkout.Problem.Common;
 
 /// <summary>The shop's own tax rates, in percent, and shipping costs.</summary>
 public static class Rates

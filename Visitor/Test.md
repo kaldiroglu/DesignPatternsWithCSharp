@@ -18,7 +18,7 @@ listed below.
 
 | File | Java | C# | What it checks |
 |---|---|---|---|
-| `Checkout/ProblemTests.cs` | 11 | 11 | The three naive stages: each item taxes itself (103), overloads tax every item at 20% (128), type tests give 103 until a gift card makes it 123 and shipping 60; the output of each stage's runnable class (`Methods.Main`, `StageTwoMain`, `StageThreeMain`, `GiftCardMain`). |
+| `Checkout/ProblemTests.cs` | 11 | 11 | The three naive stages: each item taxes itself (103), overloads tax every item at 20% (128), type tests give 103 until a gift card makes it 123 and shipping 60; the output of each stage's runnable class (`Methods.Main`, `Overloads.Main`, `TypeTests.Main`, `TypeTests.GiftCardMain`). |
 | `Checkout/SolutionTests.cs` | 11 | 11 | The visitors give 103 and 50 with a gift card; one visit method per item; no type tests in the visitors; the records and the switch in `Modern`; the output of `Checkout.Solution.Main.Run()` and `Checkout.Modern.Main.Run()`. |
 | `Gof/CompilerTests.cs` | 9 | 9 | GoF's compiler before and after the pattern: the same errors, code and text; one constant node, held as an `INode`, gives `PUSH 2` to the code generator and `2` to the printer; the output of `Problem.Main.Run()` and `Solution.Main.Run()`. |
 | `File/FileTests.cs` | 6 | 6 | `Accept` returns the visitor's answer; the type tests and casts in `FileOperator`; the 0.80 thresholds. |

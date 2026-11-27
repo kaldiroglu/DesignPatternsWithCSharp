@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Visitor.Checkout.Problem;
+namespace dev.kaldiroglu.Visitor.Checkout.Problem.Common;
 
 /// <summary>
 /// An item the shop sells, as the catalog team writes it: data only.

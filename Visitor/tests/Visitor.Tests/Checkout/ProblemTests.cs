@@ -1,7 +1,9 @@
 using System.Reflection;
 using Xunit;
 using Methods = global::dev.kaldiroglu.Visitor.Checkout.Problem.Methods;
-using P = global::dev.kaldiroglu.Visitor.Checkout.Problem;
+using C = global::dev.kaldiroglu.Visitor.Checkout.Problem.Common;
+using Overloads = global::dev.kaldiroglu.Visitor.Checkout.Problem.Overloads;
+using TypeTests = global::dev.kaldiroglu.Visitor.Checkout.Problem.TypeTests;
 
 namespace dev.kaldiroglu.Visitor.Tests.Checkout;
 
@@ -11,24 +13,24 @@ namespace dev.kaldiroglu.Visitor.Tests.Checkout;
 /// </summary>
 public class ProblemTests
 {
-    private const string Source = "Checkout/Problem/";
+    private const string Source = "Checkout/Problem/TypeTests/";
 
     /// <summary>A book for 40, food for 100 and electronics for 500.</summary>
-    internal static List<P.IItem> ThreeItems() =>
+    internal static List<C.IItem> ThreeItems() =>
     [
-        new P.Book("Novel", 40), new P.Food("Coffee", 100), new P.Electronics("Headphones", 500)
+        new C.Book("Novel", 40), new C.Food("Coffee", 100), new C.Electronics("Headphones", 500)
     ];
 
     /// <summary>The same cart, and a gift card for 100.</summary>
-    internal static List<P.IItem> WithGiftCard() => [.. ThreeItems(), new P.GiftCard("Gift card", 100)];
+    internal static List<C.IItem> WithGiftCard() => [.. ThreeItems(), new C.GiftCard("Gift card", 100)];
 
     [Fact]
     public void TheRates()
     {
-        Assert.Equal(5, P.Rates.BookTax);
-        Assert.Equal(1, P.Rates.FoodTax);
-        Assert.Equal(20, P.Rates.ElectronicsTax);
-        Assert.Equal(20, P.Rates.StandardTax);
+        Assert.Equal(5, C.Rates.BookTax);
+        Assert.Equal(1, C.Rates.FoodTax);
+        Assert.Equal(20, C.Rates.ElectronicsTax);
+        Assert.Equal(20, C.Rates.StandardTax);
     }
 
     [Fact]
@@ -63,39 +65,39 @@ public class ProblemTests
     [Fact]
     public void OverloadsChargeTheStandardRate()
     {
-        var tax = new P.OverloadedTax();
+        var tax = new Overloads.OverloadedTax();
 
         Assert.Equal(128, tax.Total(ThreeItems()));
         // Called with the exact static type, each overload is correct. The loop never does that.
-        Assert.Equal(2, tax.TaxOf(new P.Book("Novel", 40)));
-        Assert.Equal(1, tax.TaxOf(new P.Food("Coffee", 100)));
-        P.IItem book = new P.Book("Novel", 40);
+        Assert.Equal(2, tax.TaxOf(new C.Book("Novel", 40)));
+        Assert.Equal(1, tax.TaxOf(new C.Food("Coffee", 100)));
+        C.IItem book = new C.Book("Novel", 40);
         Assert.Equal(8, tax.TaxOf(book)); // a book held as an IItem is taxed at 20 percent
     }
 
     [Fact]
     public void TypeTestsAreCorrectForKnownItems()
     {
-        Assert.Equal(103, new P.TypeTestTax().Total(ThreeItems()));
-        Assert.Equal(50, new P.TypeTestShipping().Total(ThreeItems()));
+        Assert.Equal(103, new TypeTests.TypeTestTax().Total(ThreeItems()));
+        Assert.Equal(50, new TypeTests.TypeTestShipping().Total(ThreeItems()));
     }
 
     [Fact]
     public void TheGiftCardFallsIntoTheElse()
     {
-        var tax = new P.TypeTestTax();
+        var tax = new TypeTests.TypeTestTax();
 
         Assert.Equal([2, 1, 100, 20], WithGiftCard().Select(tax.TaxOf).ToList());
         Assert.Equal(123, tax.Total(WithGiftCard()));
-        Assert.Equal(60, new P.TypeTestShipping().Total(WithGiftCard()));
+        Assert.Equal(60, new TypeTests.TypeTestShipping().Total(WithGiftCard()));
     }
 
     [Fact]
     public void TheItemIsNotSealed()
     {
         // A C# interface can never be sealed, so the check here is that IItem is an interface any class may implement.
-        Assert.True(typeof(P.IItem).IsInterface);
-        Assert.False(typeof(P.IItem).IsSealed);
+        Assert.True(typeof(C.IItem).IsInterface);
+        Assert.False(typeof(C.IItem).IsSealed);
 
         // The type test is "item is Book".
         var code = Printed.WithoutStrings(Printed.CodeOf(Source + "TypeTestTax.cs"));
@@ -129,13 +131,13 @@ public class ProblemTests
             "  Coffee     100  tax  20",
             "  Headphones 500  tax 100",
             "  total tax 128"
-        ], Printed.By(P.StageTwoMain.Run));
+        ], Printed.By(Overloads.Main.Run));
     }
 
     [Fact]
     public void StageThreeMainOutput()
     {
-        Assert.Equal(["Stage three, type tests: tax 103, shipping 50"], Printed.By(P.StageThreeMain.Run));
+        Assert.Equal(["Stage three, type tests: tax 103, shipping 50"], Printed.By(TypeTests.Main.Run));
     }
 
     [Fact]
@@ -145,6 +147,6 @@ public class ProblemTests
         [
             "A gift card for 100 is added. It has no tax and is not shipped.",
             "Stage three, type tests: tax 123, shipping 60 (the else branch charges the standard rates)"
-        ], Printed.By(P.GiftCardMain.Run));
+        ], Printed.By(TypeTests.GiftCardMain.Run));
     }
 }

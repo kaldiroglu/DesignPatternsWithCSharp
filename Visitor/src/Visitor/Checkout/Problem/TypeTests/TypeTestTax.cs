@@ -1,4 +1,6 @@
-namespace dev.kaldiroglu.Visitor.Checkout.Problem;
+using dev.kaldiroglu.Visitor.Checkout.Problem.Common;
+
+namespace dev.kaldiroglu.Visitor.Checkout.Problem.TypeTests;
 
 /// <summary>
 /// Stage three: one class for the tax, which tests the type of each item.
