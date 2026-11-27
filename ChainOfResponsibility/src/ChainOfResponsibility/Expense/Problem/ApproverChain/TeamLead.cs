@@ -1,4 +1,6 @@
-namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem;
+namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.ApproverChain;
+
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.Common;
 
 /// <summary>
 /// Stage two: each approver decides, and calls the next one by class.

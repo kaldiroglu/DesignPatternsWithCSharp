@@ -1,4 +1,6 @@
-namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem;
+namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.SkippingTable;
+
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.Common;
 
 /// <summary>
 /// Stage three, repaired in the table: when the approver the table finds is the submitter,

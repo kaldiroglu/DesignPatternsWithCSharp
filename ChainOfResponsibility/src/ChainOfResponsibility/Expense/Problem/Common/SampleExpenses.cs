@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem;
+namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.Common;
 
 /// <summary>The six expenses that every stage runs on.</summary>
 internal static class SampleExpenses

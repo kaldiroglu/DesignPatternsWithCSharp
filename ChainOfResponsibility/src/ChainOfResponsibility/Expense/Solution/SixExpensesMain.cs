@@ -1,5 +1,9 @@
 using System.Globalization;
-using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem;
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.ApproverChain;
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.Common;
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.LimitTable;
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.OneMethod;
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.SkippingTable;
 
 namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Solution;
 
@@ -28,7 +32,7 @@ public static class SixExpensesMain
         {
             string submitter = claim[0];
             int amount = int.Parse(claim[1], CultureInfo.InvariantCulture);
-            Problem.Expense before = new Problem.Expense(submitter, amount, claim[2]);
+            Problem.Common.Expense before = new Problem.Common.Expense(submitter, amount, claim[2]);
             Expense after = new Expense(submitter, amount, claim[2]);
             Console.WriteLine(submitter + ", " + amount.ToString(CultureInfo.InvariantCulture) + ", " + claim[2]);
             Console.WriteLine("  stage one:   " + service.Approve(before));

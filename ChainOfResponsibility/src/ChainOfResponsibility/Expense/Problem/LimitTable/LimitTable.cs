@@ -1,4 +1,6 @@
-namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem;
+namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.LimitTable;
+
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.Common;
 
 /// <summary>
 /// Stage three: a table of limits, set up when the program starts.

@@ -7,7 +7,7 @@ using Expense = dev.kaldiroglu.ChainOfResponsibility.Expense.Solution.Expense;
 /// in <see cref="Handle"/> asks each handler in turn. No handler knows another one.
 /// <para>
 /// Each handler still decides by its own rule. That is the difference from
-/// <c>Problem.SkippingLimitTable</c>, whose loop walks names and makes every decision itself.
+/// <c>Problem.SkippingTable.SkippingLimitTable</c>, whose loop walks names and makes every decision itself.
 /// </para>
 /// </summary>
 public sealed class ApprovalChain

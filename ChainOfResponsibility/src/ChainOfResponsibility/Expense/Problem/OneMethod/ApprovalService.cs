@@ -1,4 +1,6 @@
-namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem;
+namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.OneMethod;
+
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.Common;
 
 /// <summary>
 /// Stage one: one method decides who approves.

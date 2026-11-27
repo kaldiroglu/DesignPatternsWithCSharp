@@ -2,7 +2,11 @@ namespace dev.kaldiroglu.ChainOfResponsibility.Tests.Expense.Problem;
 
 // These directives are inside the namespace on purpose. The test namespace
 // Tests.Expense would otherwise hide the record type Expense.
-using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem;
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.ApproverChain;
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.Common;
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.LimitTable;
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.OneMethod;
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.SkippingTable;
 using Xunit;
 using static dev.kaldiroglu.ChainOfResponsibility.Tests.Printed;
 
@@ -53,7 +57,7 @@ public class ProblemTest
     [Fact]
     public void StageOneNamesEveryone()
     {
-        string code = CodeOf(Source + "ApprovalService.cs");
+        string code = CodeOf(Source + "OneMethod/ApprovalService.cs");
         foreach (string name in Names)
         {
             // The name is in the condition and in the answer.
@@ -65,7 +69,7 @@ public class ProblemTest
     [Fact]
     public void StageOneRepeatsTheRuleInEveryBranch()
     {
-        string code = CodeOf(Source + "ApprovalService.cs");
+        string code = CodeOf(Source + "OneMethod/ApprovalService.cs");
         Assert.Equal(4, CountOf(code, "return \"approved by "));
         Assert.Equal(4, CountOf(code, "submitter != "));
     }
@@ -84,7 +88,7 @@ public class ProblemTest
     {
         foreach (string cls in new[] { "TeamLead", "Manager", "Director", "Cfo" })
         {
-            Assert.Equal(1, CountOf(CodeOf(Source + cls + ".cs"), "expense.Submitter != "));
+            Assert.Equal(1, CountOf(CodeOf(Source + "ApproverChain/" + cls + ".cs"), "expense.Submitter != "));
         }
     }
 
@@ -92,17 +96,17 @@ public class ProblemTest
     [Fact]
     public void StageTwoFixesTheOrder()
     {
-        Assert.Equal(1, CountOf(CodeOf(Source + "TeamLead.cs"), "new Manager()"));
-        Assert.Equal(1, CountOf(CodeOf(Source + "Manager.cs"), "new Director()"));
-        Assert.Equal(1, CountOf(CodeOf(Source + "Director.cs"), "new Cfo()"));
-        Assert.Equal(0, CountOf(CodeOf(Source + "Cfo.cs"), "new "));
+        Assert.Equal(1, CountOf(CodeOf(Source + "ApproverChain/TeamLead.cs"), "new Manager()"));
+        Assert.Equal(1, CountOf(CodeOf(Source + "ApproverChain/Manager.cs"), "new Director()"));
+        Assert.Equal(1, CountOf(CodeOf(Source + "ApproverChain/Director.cs"), "new Cfo()"));
+        Assert.Equal(0, CountOf(CodeOf(Source + "ApproverChain/Cfo.cs"), "new "));
     }
 
     /// <summary>Stage three has no names in its code: the names are rows added at startup.</summary>
     [Fact]
     public void StageThreeHasNoNames()
     {
-        string code = CodeOf(Source + "LimitTable.cs");
+        string code = CodeOf(Source + "LimitTable/LimitTable.cs");
         foreach (string name in Names)
         {
             Assert.Equal(0, CountOf(code, name));
@@ -156,7 +160,7 @@ public class ProblemTest
             "Emre, 30000, a server", "  stage one:   approved by Cem",
             "Cem, 30000, a training course", "  stage one:   approved by Deniz",
             "Emre, 500000, a new office", "  stage one:   no one may approve it"
-        }, By(StageOneMain.Run));
+        }, By(global::dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.OneMethod.Main.Run));
     }
 
     /// <summary>StageTwoMain prints stage two's answer for each of the six expenses.</summary>
@@ -171,7 +175,7 @@ public class ProblemTest
             "Emre, 30000, a server", "  stage two:   approved by Cem",
             "Cem, 30000, a training course", "  stage two:   approved by Deniz",
             "Emre, 500000, a new office", "  stage two:   no one may approve it"
-        }, By(StageTwoMain.Run));
+        }, By(global::dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.ApproverChain.Main.Run));
     }
 
     /// <summary>In stage three the limits decide the order, not the order of the Add calls.</summary>
@@ -196,7 +200,7 @@ public class ProblemTest
             "Emre, 30000, a server", "  stage three: approved by Cem",
             "Cem, 30000, a training course", "  stage three: approved by Cem  <- his own expense",
             "Emre, 500000, a new office", "  stage three: no one may approve it"
-        }, By(StageThreeMain.Run));
+        }, By(global::dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.LimitTable.Main.Run));
     }
 
     private static SkippingLimitTable SkippingTable() =>
@@ -223,7 +227,7 @@ public class ProblemTest
     [Fact]
     public void SkippingTableHoldsTheRuleInALoop()
     {
-        string code = CodeOf(Source + "SkippingLimitTable.cs");
+        string code = CodeOf(Source + "SkippingTable/SkippingLimitTable.cs");
         Assert.Equal(1, CountOf(code, "foreach ("));
         Assert.Equal(1, CountOf(code, "Submitter"));
         foreach (string name in Names)
@@ -244,6 +248,6 @@ public class ProblemTest
             "Emre, 30000, a server", "  skipping table: approved by Cem",
             "Cem, 30000, a training course", "  skipping table: approved by Deniz",
             "Emre, 500000, a new office", "  skipping table: no one may approve it"
-        }, By(SkippingTableMain.Run));
+        }, By(global::dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.SkippingTable.Main.Run));
     }
 }

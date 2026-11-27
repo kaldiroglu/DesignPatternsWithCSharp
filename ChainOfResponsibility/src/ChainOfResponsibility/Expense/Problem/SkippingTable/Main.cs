@@ -1,4 +1,6 @@
-namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem;
+namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.SkippingTable;
+
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.Common;
 
 /// <summary>
 /// Stage three repaired in the table: Burak's 5,000 goes to Cem, and Cem's 30,000 goes to
@@ -8,7 +10,7 @@ namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem;
 /// Run it with
 /// <c>dotnet run --project src/ChainOfResponsibility.Demo -- expense-problem-skipping-table</c>.
 /// </remarks>
-public static class SkippingTableMain
+public static class Main
 {
     public static void Run()
     {

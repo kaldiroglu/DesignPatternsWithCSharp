@@ -1,8 +1,8 @@
 // Most examples have a class called Main or Test. Aliases name them apart.
-using StageOneMain = dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.StageOneMain;
-using StageTwoMain = dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.StageTwoMain;
-using StageThreeMain = dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.StageThreeMain;
-using SkippingTableMain = dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.SkippingTableMain;
+using StageOneMain = dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.OneMethod.Main;
+using StageTwoMain = dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.ApproverChain.Main;
+using StageThreeMain = dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.LimitTable.Main;
+using SkippingTableMain = dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.SkippingTable.Main;
 using SixExpensesMain = dev.kaldiroglu.ChainOfResponsibility.Expense.Solution.SixExpensesMain;
 using AuditLogMain = dev.kaldiroglu.ChainOfResponsibility.Expense.Solution.AuditLogMain;
 using ListChainMain = dev.kaldiroglu.ChainOfResponsibility.Expense.ListChain.ListChainMain;

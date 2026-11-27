@@ -27,7 +27,7 @@ say so.
 
 | Namespace | What it shows |
 |---|---|
-| `ChainOfResponsibility.Expense` | The main worked example: Elif leads the team (up to 1,000), Burak manages (10,000), Cem directs (50,000) and Deniz is the CFO (200,000). `Problem.ApprovalService` is stage one: one method with every name, limit and rule. `Problem.TeamLead`, `Manager`, `Director` and `Cfo` are stage two: each approver creates the next one by class. `Problem.LimitTable` is stage three: a table of limits, which chooses by amount alone. `Problem.SkippingLimitTable` repairs stage three in the table: it skips the submitter, so its answers are right, but one method still decides for every approver. `StageOneMain`, `StageTwoMain`, `StageThreeMain` and `SkippingTableMain` run one design each on six expenses. `Solution` has the handler `ExpenseHandler`, the concrete handlers `Approver` and `AuditLog`, `SixExpensesMain`, which runs six expenses through every design, and `AuditLogMain`, which prints that the audit log saw all 6. `ListChain` keeps the same chain as a list: `ApprovalChain` holds the handlers in order and one loop asks each in turn, and `ListChainMain` prints the same six answers. |
+| `ChainOfResponsibility.Expense` | The main worked example: Elif leads the team (up to 1,000), Burak manages (10,000), Cem directs (50,000) and Deniz is the CFO (200,000). `Problem.OneMethod.ApprovalService` is stage one: one method with every name, limit and rule. `Problem.ApproverChain.TeamLead`, `Manager`, `Director` and `Cfo` are stage two: each approver creates the next one by class. `Problem.LimitTable.LimitTable` is stage three: a table of limits, which chooses by amount alone. `Problem.SkippingTable.SkippingLimitTable` repairs stage three in the table: it skips the submitter, so its answers are right, but one method still decides for every approver. The `Main` in each of these four namespaces runs its design on six expenses; `Problem.Common` holds `Expense` and `SampleExpenses`. `Solution` has the handler `ExpenseHandler`, the concrete handlers `Approver` and `AuditLog`, `SixExpensesMain`, which runs six expenses through every design, and `AuditLogMain`, which prints that the audit log saw all 6. `ListChain` keeps the same chain as a list: `ApprovalChain` holds the handlers in order and one loop asks each in turn, and `ListChainMain` prints the same six answers. |
 | `ChainOfResponsibility.Gof` | GoF's own example (Design Patterns, pp. 223–232): context-sensitive help. `Problem.HelpDesk` knows every control by name. `Solution` has `HelpHandler`, `Widget`, `Button`, `Dialog` and `Application`; `HelpHandler` keeps the successor in a field of its own, as GoF's sample code does. `Parent` uses an existing link instead: `Widget` keeps its parent, and both `Path` and `HandleHelp` follow it, so no field is added for the chain. |
 | `ChainOfResponsibility.Hw` | The three homework exercises: a maintenance queue that hands requests to developers (`Maintenance`), a middleware chain where every link may act (`Middleware`), and a cash machine where each slot pays part of the amount (`CashDispenser`). |
 | `ChainOfResponsibility.CallCenter` | Customers call a call center. Every call reaches the standard desk first, then the gold desk, then the VIP desk. A higher desk also serves lower customers, so each customer is answered by the first desk that serves them. `Main` sends one customer of each kind; `VipFirstMain` puts the VIP desk first, and it answers all three. |
@@ -133,11 +133,16 @@ What had to change:
 - **The `main` methods became `Run()` methods** called by `ChainOfResponsibility.Demo`. The
   homework demos print lists as `[a, b, c]`, as Java's `List.toString()` does.
 - **Names that clash, and how they are resolved.**
-  - The namespace `Expense` holds two records named `Expense`, in `Expense.Problem` and
-    `Expense.Solution`. Inside each of those namespaces the plain name means that
-    namespace's record. `Expense.Solution.SixExpensesMain` writes the problem's record as
-    `Problem.Expense`: from inside `Expense.Solution`, `Problem` is found as a sibling
-    namespace. The Java writes it with its full package name.
+  - The namespace `Expense` holds two records named `Expense`, in `Expense.Problem.Common`
+    and `Expense.Solution`. Inside `Expense.Solution` the plain name means that namespace's
+    record. `Expense.Solution.SixExpensesMain` writes the problem's record as
+    `Problem.Common.Expense`: from inside `Expense.Solution`, `Problem` is found as a sibling
+    namespace.
+  - The stage namespaces under `Expense.Problem` (`OneMethod`, `ApproverChain`, `LimitTable`,
+    `SkippingTable`) put `using …Expense.Problem.Common;` after the `namespace` line. At the
+    top of the file the using would lose: the outer namespace `Expense` is found first, and
+    `Expense` would mean the namespace, not the record. `LimitTable` is both a namespace and
+    the class in it, so the runner names that stage's runnable class `Problem.LimitTable.Main`.
   - The namespace `Hw.Middleware` holds the delegate `Middleware`. Inside the namespace the
     plain name means the delegate, because a type in the current namespace wins. The runner
     uses `MiddlewareChain`, `Links` and `Endpoint`, and never names the delegate.

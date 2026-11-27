@@ -1,11 +1,13 @@
-namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem;
+namespace dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.ApproverChain;
+
+using dev.kaldiroglu.ChainOfResponsibility.Expense.Problem.Common;
 
 /// <summary>Stage two: each approver decides, and creates the next one by class.</summary>
 /// <remarks>
 /// Run it with
 /// <c>dotnet run --project src/ChainOfResponsibility.Demo -- expense-problem-stage-two</c>.
 /// </remarks>
-public static class StageTwoMain
+public static class Main
 {
     public static void Run()
     {
