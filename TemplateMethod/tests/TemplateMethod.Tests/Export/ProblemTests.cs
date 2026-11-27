@@ -5,7 +5,10 @@ namespace dev.kaldiroglu.TemplateMethod.Tests.Export;
 
 // Inside the namespace, so that the record Export wins over the namespace Export.
 using dev.kaldiroglu.TemplateMethod.Export.Domain;
-using dev.kaldiroglu.TemplateMethod.Export.Problem;
+using dev.kaldiroglu.TemplateMethod.Export.Problem.BaseClass;
+using dev.kaldiroglu.TemplateMethod.Export.Problem.Common;
+using dev.kaldiroglu.TemplateMethod.Export.Problem.Copies;
+using dev.kaldiroglu.TemplateMethod.Export.Problem.Switching;
 
 /// <summary>The three attempts of Part 1, and the reversal: a Markdown export that skips the audit.</summary>
 public class ProblemTests
@@ -45,7 +48,7 @@ public class ProblemTests
     {
         foreach (string file in new[] { "StandaloneCsvExport.cs", "StandaloneHtmlExport.cs" })
         {
-            string code = Code.Of(Path.Combine(Source, "Problem", file));
+            string code = Code.Of(Path.Combine(Source, "Problem", "Copies", file));
             Assert.True(1 == Code.CountOf(code, "user.MayExport"), file);
             Assert.True(1 == Code.CountOf(code, "audit.Record("), file);
         }
@@ -72,7 +75,7 @@ public class ProblemTests
     [Fact]
     public void StageTwoHasThreeSwitches()
     {
-        string code = Code.Of(Path.Combine(Source, "Problem", "SwitchingExporter.cs"));
+        string code = Code.Of(Path.Combine(Source, "Problem", "Switching", "SwitchingExporter.cs"));
 
         Assert.Equal(3, Code.CountOf(code, "format switch"));
         // Each format is a branch in all three switches.
@@ -110,8 +113,8 @@ public class ProblemTests
     [Fact]
     public void MarkdownExportNeverCallsRecordAudit()
     {
-        Assert.Equal(0, Code.CountOf(Code.Of(Path.Combine(Source, "Problem", "MarkdownExport.cs")), "RecordAudit("));
-        Assert.Equal(1, Code.CountOf(Code.Of(Path.Combine(Source, "Problem", "CsvExport.cs")), "RecordAudit("));
+        Assert.Equal(0, Code.CountOf(Code.Of(Path.Combine(Source, "Problem", "BaseClass", "MarkdownExport.cs")), "RecordAudit("));
+        Assert.Equal(1, Code.CountOf(Code.Of(Path.Combine(Source, "Problem", "BaseClass", "CsvExport.cs")), "RecordAudit("));
     }
 
     /// <summary>A user who may not export gets an exception, and nothing reaches the audit log.</summary>
@@ -137,7 +140,7 @@ public class ProblemTests
                 "Stage one, Mert asks for an HTML file: Mert may not export reports",
                 "Stage one, a copy per format, audit log: [Deniz exported sales-october.csv "
                 + "(2 rows), Deniz exported sales-october.html (2 rows)]"],
-            Printed.By(StageOneMain.Run));
+            Printed.By(global::dev.kaldiroglu.TemplateMethod.Export.Problem.Copies.Main.Run));
 
     /// <summary>StageTwoMain refuses Mert and prints an audit log with Deniz's two exports.</summary>
     [Fact]
@@ -147,7 +150,7 @@ public class ProblemTests
                 "Stage two, Mert asks for an HTML file: Mert may not export reports",
                 "Stage two, one class with a switch, audit log: [Deniz exported "
                 + "sales-october.csv (2 rows), Deniz exported sales-october.html (2 rows)]"],
-            Printed.By(StageTwoMain.Run));
+            Printed.By(global::dev.kaldiroglu.TemplateMethod.Export.Problem.Switching.Main.Run));
 
     /// <summary>MissingAuditMain prints the Markdown file, refuses Mert, and prints an audit log with the CSV export only.</summary>
     [Fact]

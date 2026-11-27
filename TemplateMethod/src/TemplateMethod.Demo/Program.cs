@@ -1,7 +1,7 @@
 // Several examples have a class called Main or Test. Aliases name them apart.
-using ExportStageOneMain = dev.kaldiroglu.TemplateMethod.Export.Problem.StageOneMain;
-using ExportStageTwoMain = dev.kaldiroglu.TemplateMethod.Export.Problem.StageTwoMain;
-using ExportMissingAuditMain = dev.kaldiroglu.TemplateMethod.Export.Problem.MissingAuditMain;
+using ExportStageOneMain = dev.kaldiroglu.TemplateMethod.Export.Problem.Copies.Main;
+using ExportStageTwoMain = dev.kaldiroglu.TemplateMethod.Export.Problem.Switching.Main;
+using ExportMissingAuditMain = dev.kaldiroglu.TemplateMethod.Export.Problem.BaseClass.MissingAuditMain;
 using ExportThreeExportsMain = dev.kaldiroglu.TemplateMethod.Export.Solution.ThreeExportsMain;
 using ExportAuditLogsMain = dev.kaldiroglu.TemplateMethod.Export.Solution.AuditLogsMain;
 using GofProblemMain = dev.kaldiroglu.TemplateMethod.Gof.Problem.Main;

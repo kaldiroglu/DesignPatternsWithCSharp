@@ -14,7 +14,7 @@ process. One test is slow on purpose (see below).
 
 | File | Java | C# | What it checks |
 |---|---|---|---|
-| `Export/ProblemTests.cs` | 11 | 11 | The three naive stages of the report export. Stage one copies the permission check and the audit line into every class; stage two has three switches on the format; in stage three the Markdown export never calls `RecordAudit`, so the audit log has one line after two exports; the exact output of `StageOneMain`, `StageTwoMain` and `MissingAuditMain`. |
+| `Export/ProblemTests.cs` | 11 | 11 | The three naive stages of the report export. Stage one copies the permission check and the audit line into every class; stage two has three switches on the format; in stage three the Markdown export never calls `RecordAudit`, so the audit log has one line after two exports; the exact output of `Copies.Main`, `Switching.Main` and `BaseClass.MissingAuditMain`. |
 | `Export/SolutionTests.cs` | 8 | 8 | The template method: three exports, three audit lines; `Export` is not `virtual`; `Header`, `Row` and `Extension` are `protected abstract`; `Footer` is a hook; the subclasses never mention the permission or the audit; the exact output of `ThreeExportsMain` and `AuditLogsMain`. |
 | `Gof/ApplicationTests.cs` | 8 | 8 | GoF's applications before and after the pattern produce the same events; `OpenDocument` is not `virtual`; only the spreadsheet overrides the hook; a `null` document stops the algorithm; the exact output of `Gof.Problem.Main` and `Gof.Solution.Main`. |
 | `Task/TaskTests.cs` | 6 | 6 | The repeated task: ten prints with nine one-second waits, the order of the steps, an interrupt, a failing task that skips `Clean`, and which methods each task overrides. |

@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.TemplateMethod.Export.Problem;
+using dev.kaldiroglu.TemplateMethod.Export.Problem.Common;
+namespace dev.kaldiroglu.TemplateMethod.Export.Problem.Copies;
 
 // Inside the namespace, so that the record Export wins over the namespace Export.
 using dev.kaldiroglu.TemplateMethod.Export.Domain;
@@ -10,7 +11,7 @@ using dev.kaldiroglu.TemplateMethod.Export.Domain;
 /// <remarks>
 /// Run it with <c>dotnet run --project src/TemplateMethod.Demo -- export-problem-stage-one</c>.
 /// </remarks>
-public static class StageOneMain
+public static class Main
 {
     public static void Run()
     {

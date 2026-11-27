@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace dev.kaldiroglu.TemplateMethod.Export.Problem;
+namespace dev.kaldiroglu.TemplateMethod.Export.Problem.Switching;
 
 // Inside the namespace, so that the record Export wins over the namespace Export.
 using dev.kaldiroglu.TemplateMethod.Export.Domain;

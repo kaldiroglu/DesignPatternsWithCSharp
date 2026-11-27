@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.TemplateMethod.Export.Problem;
+using dev.kaldiroglu.TemplateMethod.Export.Problem.Common;
+namespace dev.kaldiroglu.TemplateMethod.Export.Problem.BaseClass;
 
 // Inside the namespace, so that the record Export wins over the namespace Export.
 using dev.kaldiroglu.TemplateMethod.Export.Domain;

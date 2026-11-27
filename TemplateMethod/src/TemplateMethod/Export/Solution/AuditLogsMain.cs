@@ -2,7 +2,10 @@ namespace dev.kaldiroglu.TemplateMethod.Export.Solution;
 
 // Inside the namespace, so that the record Export wins over the namespace Export.
 using dev.kaldiroglu.TemplateMethod.Export.Domain;
-using dev.kaldiroglu.TemplateMethod.Export.Problem;
+using dev.kaldiroglu.TemplateMethod.Export.Problem.BaseClass;
+using dev.kaldiroglu.TemplateMethod.Export.Problem.Common;
+using dev.kaldiroglu.TemplateMethod.Export.Problem.Copies;
+using dev.kaldiroglu.TemplateMethod.Export.Problem.Switching;
 
 /// <summary>Runs stage three and the template method on the same report, and prints both audit logs.</summary>
 /// <remarks>
