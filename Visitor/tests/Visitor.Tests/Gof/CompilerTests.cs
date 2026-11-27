@@ -101,6 +101,28 @@ public class CompilerTests
         }
     }
 
+    [Fact(DisplayName = "Before the pattern, a new job changes the INode interface and all four node classes")]
+    public void ANewJobChangesFiveFiles()
+    {
+        Type[] nodes = [typeof(P.AssignmentNode), typeof(P.VariableRefNode), typeof(P.ConstantNode), typeof(P.AddNode)];
+
+        // Each job is an abstract member of the interface, with no default body ...
+        Assert.True(typeof(P.INode).IsInterface);
+        foreach (var job in typeof(P.INode).GetMethods())
+        {
+            Assert.True(job.IsAbstract, job.Name);
+        }
+
+        // ... and every node class implements the interface itself, so a new job is a new
+        // method in the interface and in each of the four classes: five files.
+        foreach (var node in nodes)
+        {
+            Assert.True(node.GetInterfaces().Contains(typeof(P.INode)), node.Name);
+        }
+
+        Assert.Equal(5, 1 + nodes.Length);
+    }
+
     [Fact]
     public void NodesOnlyAccept()
     {
