@@ -96,6 +96,34 @@ public class FileTests
         Assert.Equal(0, Printed.CountOf(visitor, @"\bis\b"));
     }
 
+    /// <summary>A third kind of file, which FileOperator has no branch for.</summary>
+    private sealed class PdfFile(string name) : global::dev.kaldiroglu.Visitor.File.Problem2.File(name)
+    {
+        public override void Open() { }
+
+        public override void Read() { }
+
+        public override void Close() { }
+    }
+
+    [Fact(DisplayName = "FileOperator casts every file that is not XML to TextFile, so a third kind of file fails")]
+    public void AThirdKindOfFileFails()
+    {
+        var fileOperator = new global::dev.kaldiroglu.Visitor.File.Problem2.FileOperator();
+
+        // The else branch has no type test: it casts whatever is left to TextFile.
+        Assert.Throws<InvalidCastException>(() => fileOperator.Operate([new PdfFile("Report.pdf")]));
+    }
+
+    [Fact(DisplayName = "The visitor works from outside, so the file class gained a public Name")]
+    public void TheVisitorNeedsAGetter()
+    {
+        Assert.NotNull(typeof(F.File).GetProperty("Name", BindingFlags.Public | BindingFlags.Instance));
+        Assert.Null(typeof(global::dev.kaldiroglu.Visitor.File.Problem2.File)
+            .GetProperty("Name", BindingFlags.Public | BindingFlags.Instance));
+        Assert.Contains("file.Name", Printed.CodeOf(Source + "Pattern1/FileVisitor.cs"));
+    }
+
     [Fact]
     public void FourTimesInFive()
     {
