@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.Strategy.Pricing.Problem;
+using dev.kaldiroglu.Strategy.Pricing.Problem.Common;
+namespace dev.kaldiroglu.Strategy.Pricing.Problem.Subclasses;
 
 /// <summary>
 /// Marketing asks for the best campaign. At stage three the till needs one checkout per

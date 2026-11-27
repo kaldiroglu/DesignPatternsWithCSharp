@@ -1,6 +1,9 @@
 using System.Text.RegularExpressions;
 using dev.kaldiroglu.Strategy.Pricing.Domain;
-using dev.kaldiroglu.Strategy.Pricing.Problem;
+using dev.kaldiroglu.Strategy.Pricing.Problem.Common;
+using dev.kaldiroglu.Strategy.Pricing.Problem.EnumSwitch;
+using dev.kaldiroglu.Strategy.Pricing.Problem.Strings;
+using dev.kaldiroglu.Strategy.Pricing.Problem.Subclasses;
 using Xunit;
 
 namespace dev.kaldiroglu.Strategy.Tests.Pricing;
@@ -41,7 +44,7 @@ public class ProblemTests
     [Fact(DisplayName = "switch: five campaigns, one method, and the threshold written where it is used")]
     public void EveryCampaignIsABranch()
     {
-        var body = SourceText.From(SourceText.Read(Source + "SwitchingCheckout.cs"), "public sealed class");
+        var body = SourceText.From(SourceText.Read(Source + "Strings/SwitchingCheckout.cs"), "public sealed class");
         var code = SourceText.StripComments(body);
 
         // A switch expression has no `case` keyword; each campaign is an arm that starts with a string literal and an arrow, such as `"NONE" =>`.
@@ -65,7 +68,7 @@ public class ProblemTests
     [Fact(DisplayName = "enum: a campaign is still two edits, in two files that only the compiler joins")]
     public void ACampaignIsTwoEdits()
     {
-        var body = SourceText.From(SourceText.Read(Source + "EnumCheckout.cs"), "public sealed class");
+        var body = SourceText.From(SourceText.Read(Source + "EnumSwitch/EnumCheckout.cs"), "public sealed class");
         var code = SourceText.StripComments(body);
 
         // One arm per constant, and no discard arm: adding a constant breaks this file
@@ -125,7 +128,7 @@ public class ProblemTests
         Assert.Single(studentPrice.Distinct());
     }
 
-    [Fact(DisplayName = "StageOneMain prints the four campaigns and the typo that fails at run time")]
+    [Fact(DisplayName = "stage one's Main prints the four campaigns and the typo that fails at run time")]
     public void StageOneMainPrintsTheStringSwitch()
     {
         Assert.Equal(new[]
@@ -136,27 +139,27 @@ public class ProblemTests
             "  BLACKFRIDAY            list  1200.00   paid   720.00   saved   480.00",
             "  BUY2GET1               list  1200.00   paid   800.00   saved   400.00",
             "  A typo compiles and fails at run time: unknown campaign: BLACK_FRIDAY"
-        }, Printed.By(StageOneMain.Run));
+        }, Printed.By(global::dev.kaldiroglu.Strategy.Pricing.Problem.Strings.Main.Run));
     }
 
-    [Fact(DisplayName = "StageTwoMain prints the student price from the enum switch")]
+    [Fact(DisplayName = "stage two's Main prints the student price from the enum switch")]
     public void StageTwoMainPrintsTheEnumSwitch()
     {
         Assert.Equal(new[]
         {
             "Stage two, a switch on an enum:",
             "  STUDENT                list  1200.00   paid   960.00   saved   240.00"
-        }, Printed.By(StageTwoMain.Run));
+        }, Printed.By(global::dev.kaldiroglu.Strategy.Pricing.Problem.EnumSwitch.Main.Run));
     }
 
-    [Fact(DisplayName = "StageThreeMain prints the student price from its own checkout class")]
+    [Fact(DisplayName = "stage three's Main prints the student price from its own checkout class")]
     public void StageThreeMainPrintsOneCheckoutClass()
     {
         Assert.Equal(new[]
         {
             "Stage three, a checkout class per campaign:",
             "  STUDENT                list  1200.00   paid   960.00   saved   240.00"
-        }, Printed.By(StageThreeMain.Run));
+        }, Printed.By(global::dev.kaldiroglu.Strategy.Pricing.Problem.Subclasses.Main.Run));
     }
 
     [Fact(DisplayName = "BestCampaignMain prints the best campaign and the three classes the till names")]

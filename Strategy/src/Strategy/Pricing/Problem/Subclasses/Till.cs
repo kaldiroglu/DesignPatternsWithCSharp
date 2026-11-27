@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Strategy.Pricing.Domain;
 
-namespace dev.kaldiroglu.Strategy.Pricing.Problem;
+namespace dev.kaldiroglu.Strategy.Pricing.Problem.Subclasses;
 
 /// <summary>
 /// The reversal: what stage three costs the moment the store asks for the obvious thing.

@@ -1,11 +1,12 @@
-namespace dev.kaldiroglu.Strategy.Pricing.Problem;
+using dev.kaldiroglu.Strategy.Pricing.Problem.Common;
+namespace dev.kaldiroglu.Strategy.Pricing.Problem.Strings;
 
 /// <summary>Stage one: the campaign arrives as a string, and a typo fails only at run time.</summary>
 /// <remarks>
 /// Run it with
 /// <c>dotnet run --project src/Strategy.Demo -- pricing-problem-stage-one</c>.
 /// </remarks>
-public static class StageOneMain
+public static class Main
 {
     public static void Run()
     {

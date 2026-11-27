@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Strategy.Pricing.Problem;
+namespace dev.kaldiroglu.Strategy.Pricing.Problem.EnumSwitch;
 
 /// <summary>
 /// Stage two, part one: the campaign codes become an enum.

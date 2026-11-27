@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Strategy.Pricing.Domain;
 
-namespace dev.kaldiroglu.Strategy.Pricing.Problem;
+namespace dev.kaldiroglu.Strategy.Pricing.Problem.Common;
 
 /// <summary>Ceyda's basket: three books at 400 lira, and she is a student. Every stage prices it.</summary>
 internal static class SampleBasket

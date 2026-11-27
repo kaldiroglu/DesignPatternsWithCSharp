@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Strategy.Pricing.Domain;
 
-namespace dev.kaldiroglu.Strategy.Pricing.Problem;
+namespace dev.kaldiroglu.Strategy.Pricing.Problem.EnumSwitch;
 
 /// <summary>
 /// Stage two: the same branches, over an enum the compiler checks.

@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Strategy.Pricing.Domain;
 
-namespace dev.kaldiroglu.Strategy.Pricing.Problem;
+namespace dev.kaldiroglu.Strategy.Pricing.Problem.Strings;
 
 /// <summary>
 /// Stage one: one method, and a branch per campaign.

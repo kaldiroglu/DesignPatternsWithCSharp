@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Strategy.Pricing.Domain;
 
-namespace dev.kaldiroglu.Strategy.Pricing.Problem;
+namespace dev.kaldiroglu.Strategy.Pricing.Problem.Subclasses;
 
 /// <summary>
 /// Stage three: one class per campaign, joined by inheritance.

@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Strategy.Pricing.Domain;
 
-namespace dev.kaldiroglu.Strategy.Pricing.Problem;
+namespace dev.kaldiroglu.Strategy.Pricing.Problem.Subclasses;
 
 /// <summary>Twenty-five percent off, or forty over a thousand lira.</summary>
 public sealed class BlackFridayCheckout : Checkout
