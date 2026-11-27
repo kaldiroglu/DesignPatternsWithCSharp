@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Visitor.File.Pattern1;
+namespace dev.kaldiroglu.Visitor.File.Solution;
 
 /// <summary>The same files with a second visitor. No file class changes.</summary>
 public static class AccessMain

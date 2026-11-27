@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Visitor.File.Problem2;
+namespace dev.kaldiroglu.Visitor.File.Problem;
 
 public class FileOperator
 {

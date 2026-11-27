@@ -155,19 +155,23 @@ public class SolutionTests
     }
 
     [Fact]
+    public void TheElementDeclaresDataAndAccept()
+    {
+        // The Element may declare what every item has: IItem declares Name, Price and Accept, and no job.
+        Assert.Equal(["Name", "Price"],
+            typeof(S.IItem).GetProperties().Select(p => p.Name).Order().ToList());
+        Assert.Equal(["Accept"],
+            typeof(S.IItem).GetMethods().Where(m => !m.IsSpecialName).Select(m => m.Name).ToList());
+    }
+
+    [Fact]
     public void MainOutput()
     {
         var lines = Printed.By(S.Main.Run);
 
         Assert.Equal(
         [
-            "Three items, correct tax 103",
-            "  overloads:  tax 128",
-            "  type tests: tax 103",
-            "A gift card is added, correct tax 103, correct shipping 50",
-            "  type tests: tax 123, shipping 60",
-            "  visitors:   tax 103, shipping 50",
-            "  switch:     tax 103",
+            "Visitors: tax 103, shipping 50",
             "Receipt",
             "  Book        Novel 40",
             "  Food        Coffee 100",

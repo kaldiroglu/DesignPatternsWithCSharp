@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Visitor.File.Pattern1;
+namespace dev.kaldiroglu.Visitor.File.Solution;
 
 /// <summary>A second operation on the same files: anyone may read a text file, only an admin an XML file.</summary>
 public class AccessVisitor(bool admin) : IVisitor

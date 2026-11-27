@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Visitor.File.Pattern1;
+namespace dev.kaldiroglu.Visitor.File.Solution;
 
 public class TextFile : File
 {

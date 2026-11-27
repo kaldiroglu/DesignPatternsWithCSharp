@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Visitor.File.Problem2;
+namespace dev.kaldiroglu.Visitor.File.Solution;
 
 public abstract class File
 {
@@ -8,6 +8,10 @@ public abstract class File
     {
         this.name = name;
     }
+
+    public string Name => name;
+
+    public abstract bool Accept(IVisitor visitor);
 
     public abstract void Open();
 

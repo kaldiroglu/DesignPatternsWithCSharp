@@ -106,6 +106,29 @@ public class ProblemTests
     }
 
     [Fact]
+    public void EachBranchCallsAPrivateMethod()
+    {
+        var flags = BindingFlags.NonPublic | BindingFlags.Static;
+        foreach (var (name, type) in new[]
+                 {
+                     ("TaxOfBook", typeof(C.Book)), ("TaxOfFood", typeof(C.Food)),
+                     ("TaxOfElectronics", typeof(C.Electronics)), ("StandardTax", typeof(C.IItem))
+                 })
+        {
+            var method = typeof(TypeTests.TypeTestTax).GetMethod(name, flags, [type]);
+            Assert.NotNull(method);
+            Assert.True(method!.IsPrivate, name);
+        }
+
+        var code = Printed.CodeOf(Source + "TypeTestTax.cs");
+        foreach (var call in new[] { "return TaxOfBook(book);", "return TaxOfFood(food);",
+                     "return TaxOfElectronics(electronics);", "return StandardTax(item);" })
+        {
+            Assert.Contains(call, code);
+        }
+    }
+
+    [Fact]
     public void StageOneMainOutput()
     {
         Assert.Equal(

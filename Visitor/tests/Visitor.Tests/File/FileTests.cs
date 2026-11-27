@@ -1,6 +1,6 @@
 using System.Reflection;
 using Xunit;
-using F = global::dev.kaldiroglu.Visitor.File.Pattern1;
+using F = global::dev.kaldiroglu.Visitor.File.Solution;
 
 namespace dev.kaldiroglu.Visitor.Tests.File;
 
@@ -87,17 +87,17 @@ public class FileTests
     public void TypeTestsAndCasts()
     {
         // A type test, "is XMLFile", and a cast, "(TextFile)aFile".
-        var operatorCode = Printed.CodeOf(Source + "Problem2/FileOperator.cs");
+        var operatorCode = Printed.CodeOf(Source + "Problem/FileOperator.cs");
         Assert.Contains("aFile is XMLFile", operatorCode);
         Assert.Contains("(TextFile)aFile", operatorCode);
 
         // The visitor prints sentences such as "It is a valid XML file", so strings are removed first.
-        var visitor = Printed.WithoutStrings(Printed.CodeOf(Source + "Pattern1/FileVisitor.cs"));
+        var visitor = Printed.WithoutStrings(Printed.CodeOf(Source + "Solution/FileVisitor.cs"));
         Assert.Equal(0, Printed.CountOf(visitor, @"\bis\b"));
     }
 
     /// <summary>A third kind of file, which FileOperator has no branch for.</summary>
-    private sealed class PdfFile(string name) : global::dev.kaldiroglu.Visitor.File.Problem2.File(name)
+    private sealed class PdfFile(string name) : global::dev.kaldiroglu.Visitor.File.Problem.File(name)
     {
         public override void Open() { }
 
@@ -109,7 +109,7 @@ public class FileTests
     [Fact(DisplayName = "FileOperator casts every file that is not XML to TextFile, so a third kind of file fails")]
     public void AThirdKindOfFileFails()
     {
-        var fileOperator = new global::dev.kaldiroglu.Visitor.File.Problem2.FileOperator();
+        var fileOperator = new global::dev.kaldiroglu.Visitor.File.Problem.FileOperator();
 
         // The else branch has no type test: it casts whatever is left to TextFile.
         Assert.Throws<InvalidCastException>(() => fileOperator.Operate([new PdfFile("Report.pdf")]));
@@ -119,15 +119,15 @@ public class FileTests
     public void TheVisitorNeedsAGetter()
     {
         Assert.NotNull(typeof(F.File).GetProperty("Name", BindingFlags.Public | BindingFlags.Instance));
-        Assert.Null(typeof(global::dev.kaldiroglu.Visitor.File.Problem2.File)
+        Assert.Null(typeof(global::dev.kaldiroglu.Visitor.File.Problem.File)
             .GetProperty("Name", BindingFlags.Public | BindingFlags.Instance));
-        Assert.Contains("file.Name", Printed.CodeOf(Source + "Pattern1/FileVisitor.cs"));
+        Assert.Contains("file.Name", Printed.CodeOf(Source + "Solution/FileVisitor.cs"));
     }
 
     [Fact]
     public void FourTimesInFive()
     {
-        var visitor = Printed.CodeOf(Source + "Pattern1/FileVisitor.cs");
+        var visitor = Printed.CodeOf(Source + "Solution/FileVisitor.cs");
         Assert.Equal(2, Printed.CountOf(visitor, @"random < 0\.80"));
     }
 }

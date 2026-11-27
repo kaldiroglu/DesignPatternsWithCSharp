@@ -12,9 +12,9 @@ using GofSolutionMain = dev.kaldiroglu.Visitor.Gof.Solution.Main;
 using AccountPrintMain = dev.kaldiroglu.Visitor.Hw.AccountPrint.Main;
 using FileTreeMain = dev.kaldiroglu.Visitor.Hw.FileTree.Main;
 using ExpressionMain = dev.kaldiroglu.Visitor.Hw.Expression.Main;
-using FileProblem2Test = dev.kaldiroglu.Visitor.File.Problem2.Main;
-using FilePattern1Test = dev.kaldiroglu.Visitor.File.Pattern1.Main;
-using FileAccessMain = dev.kaldiroglu.Visitor.File.Pattern1.AccessMain;
+using FileProblemMain = dev.kaldiroglu.Visitor.File.Problem.Main;
+using FileSolutionMain = dev.kaldiroglu.Visitor.File.Solution.Main;
+using FileAccessMain = dev.kaldiroglu.Visitor.File.Solution.AccessMain;
 using FactoryTest = dev.kaldiroglu.Visitor.Factory.Main;
 using InterpreterMain = dev.kaldiroglu.Visitor.Interpreter.Main;
 
@@ -43,8 +43,8 @@ public static class Program
         ["checkout-modern"] = ("A CHECKOUT", CheckoutModernMain.Run),
         ["gof-problem"] = ("GOF'S COMPILER", GofProblemMain.Run),
         ["gof-solution"] = ("GOF'S COMPILER", GofSolutionMain.Run),
-        ["file-problem2"] = ("TEXT FILES AND XML FILES", FileProblem2Test.Run),
-        ["file-pattern1"] = ("TEXT FILES AND XML FILES", FilePattern1Test.Run),
+        ["file-problem"] = ("TEXT FILES AND XML FILES", FileProblemMain.Run),
+        ["file-solution"] = ("TEXT FILES AND XML FILES", FileSolutionMain.Run),
         ["file-access"] = ("TEXT FILES AND XML FILES", FileAccessMain.Run),
         ["factory"] = ("A HEALTH CHECK IN A COMPANY", FactoryTest.Run),
         ["interpreter"] = ("INTERPRETER: A RULE LANGUAGE", InterpreterMain.Run),

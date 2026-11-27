@@ -1,12 +1,12 @@
-namespace dev.kaldiroglu.Visitor.File.Problem2;
+namespace dev.kaldiroglu.Visitor.File.Solution;
 
 /// <summary>
-/// Three files, each a text file or an XML file at random. The type tests and the casts
-/// have moved into <see cref="FileOperator"/>.
+/// Three files, each a text file or an XML file at random. Each file accepts the visitor,
+/// and the visitor checks it. There are no type tests and no casts.
 /// </summary>
 /// <remarks>
 /// The output changes from run to run. Run it with
-/// <c>dotnet run --project src/Visitor.Demo -- file-problem2</c>.
+/// <c>dotnet run --project src/Visitor.Demo -- file-solution</c>.
 /// </remarks>
 public static class Main
 {
@@ -15,6 +15,7 @@ public static class Main
     public static void Run()
     {
         File? file = null;
+        IVisitor visitor = new FileVisitor();
 
         for (int i = 0; i < 3; i++)
         {
@@ -26,7 +27,13 @@ public static class Main
             files.Add(file);
         }
 
-        FileOperator fo = new FileOperator();
-        fo.Operate(files);
+        foreach (File aFile in files)
+        {
+            aFile.Open();
+            bool condition = aFile.Accept(visitor);
+            if (condition)
+                aFile.Read();
+            aFile.Close();
+        }
     }
 }
