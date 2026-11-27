@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.Observer.Price.Problem;
+using dev.kaldiroglu.Observer.Price.Problem.Common;
+namespace dev.kaldiroglu.Observer.Price.Problem.ChangeOnly;
 
 /// <summary>
 /// Stage three: the screens ask the feed ten times a second and act only on a change.
@@ -9,7 +10,7 @@ namespace dev.kaldiroglu.Observer.Price.Problem;
 /// Run it with
 /// <c>dotnet run --project src/Observer.Demo -- price-problem-stage-three</c>.
 /// </remarks>
-public static class StageThreeMain
+public static class Main
 {
     public static void Run()
     {

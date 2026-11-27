@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Observer.Price.Problem;
+namespace dev.kaldiroglu.Observer.Price.Problem.Common;
 
 /// <summary>
 /// Stages two and three: <b>a feed that knows nobody.</b>

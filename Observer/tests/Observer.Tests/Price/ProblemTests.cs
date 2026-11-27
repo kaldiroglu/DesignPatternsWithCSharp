@@ -1,6 +1,9 @@
 namespace dev.kaldiroglu.Observer.Tests.Price
 {
-    using global::dev.kaldiroglu.Observer.Price.Problem;
+    using dev.kaldiroglu.Observer.Price.Problem.ChangeOnly;
+using dev.kaldiroglu.Observer.Price.Problem.Common;
+using dev.kaldiroglu.Observer.Price.Problem.Direct;
+using dev.kaldiroglu.Observer.Price.Problem.Polling;
     using Xunit;
 
     /// <summary>
@@ -119,7 +122,7 @@ namespace dev.kaldiroglu.Observer.Tests.Price
         [Fact]
         public void StageOneMainOutput()
         {
-            var lines = Printed.By(StageOneMain.Run).ToList();
+            var lines = Printed.By(global::dev.kaldiroglu.Observer.Price.Problem.Direct.Main.Run).ToList();
 
             Assert.Equal(20, lines.Count); // four prices, five lines each
             Assert.Equal("alert fired: false", lines[3]); // 102 is under the limit
@@ -140,7 +143,7 @@ namespace dev.kaldiroglu.Observer.Tests.Price
             {
                 header, "chart [102]", "ticker shows 102", "alert fired: false", "",
                 header, "chart [102, 103]", "ticker shows 103", "alert fired: false", "",
-            }, Printed.By(StageThreeMain.Run));
+            }, Printed.By(global::dev.kaldiroglu.Observer.Price.Problem.ChangeOnly.Main.Run));
         }
 
         // StageTwoMain: the thread polls three times, and each screen shows what it got.
@@ -153,7 +156,7 @@ namespace dev.kaldiroglu.Observer.Tests.Price
                 header, "chart [100]", "ticker shows 100", "alert fired: false", "",
                 header, "chart [100, 100]", "ticker shows 100", "alert fired: false", "",
                 header, "chart [100, 100, 102]", "ticker shows 102", "alert fired: false", "",
-            }, Printed.By(StageTwoMain.Run));
+            }, Printed.By(global::dev.kaldiroglu.Observer.Price.Problem.Polling.Main.Run));
         }
 
         // FastSpikeMain prints each screen after each change seen, no alert, and 100 reads.

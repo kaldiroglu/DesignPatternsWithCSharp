@@ -2,10 +2,10 @@ using dev.kaldiroglu.Observer.Price.Solution;
 // Several examples have a class called Main or Test, and three
 // namespaces share a name with their main class (Publisher, Auction, Inbox). Aliases name
 // them apart. The price example has one runnable class per slide.
-using PriceStageOneMain = dev.kaldiroglu.Observer.Price.Problem.StageOneMain;
-using PriceStageTwoMain = dev.kaldiroglu.Observer.Price.Problem.StageTwoMain;
-using PriceStageThreeMain = dev.kaldiroglu.Observer.Price.Problem.StageThreeMain;
-using PriceFastSpikeMain = dev.kaldiroglu.Observer.Price.Problem.FastSpikeMain;
+using PriceStageOneMain = dev.kaldiroglu.Observer.Price.Problem.Direct.Main;
+using PriceStageTwoMain = dev.kaldiroglu.Observer.Price.Problem.Polling.Main;
+using PriceStageThreeMain = dev.kaldiroglu.Observer.Price.Problem.ChangeOnly.Main;
+using PriceFastSpikeMain = dev.kaldiroglu.Observer.Price.Problem.ChangeOnly.FastSpikeMain;
 using PriceListenersMain = dev.kaldiroglu.Observer.Price.Solution.ListenersMain;
 using PriceTwoWaysMain = dev.kaldiroglu.Observer.Price.Solution.TwoWaysMain;
 using GofProblemMain = dev.kaldiroglu.Observer.Gof.Problem.Main;

@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.Observer.Price.Problem;
+using dev.kaldiroglu.Observer.Price.Problem.Common;
+namespace dev.kaldiroglu.Observer.Price.Problem.ChangeOnly;
 
 /// <summary>
 /// Stage three: <b>the readers poll more often, and act only when the price changed.</b>

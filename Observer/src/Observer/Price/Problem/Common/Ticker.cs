@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Observer.Price.Problem;
+namespace dev.kaldiroglu.Observer.Price.Problem.Common;
 
 /// <summary>A reader of the price: shows only the latest one.</summary>
 public sealed class Ticker

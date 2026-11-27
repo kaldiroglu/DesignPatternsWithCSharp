@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.Observer.Price.Problem;
+using dev.kaldiroglu.Observer.Price.Problem.Common;
+namespace dev.kaldiroglu.Observer.Price.Problem.Polling;
 
 /// <summary>
 /// Stage two: the screens ask the feed once a second. <see cref="PollingReaders"/> runs a
@@ -10,7 +11,7 @@ namespace dev.kaldiroglu.Observer.Price.Problem;
 /// Run it with
 /// <c>dotnet run --project src/Observer.Demo -- price-problem-stage-two</c>.
 /// </remarks>
-public static class StageTwoMain
+public static class Main
 {
     public static void Run()
     {

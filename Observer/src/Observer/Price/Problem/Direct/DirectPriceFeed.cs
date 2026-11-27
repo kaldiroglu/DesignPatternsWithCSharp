@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.Observer.Price.Problem;
+using dev.kaldiroglu.Observer.Price.Problem.Common;
+namespace dev.kaldiroglu.Observer.Price.Problem.Direct;
 
 /// <summary>
 /// Stage one: <b>the feed calls every reader itself.</b>

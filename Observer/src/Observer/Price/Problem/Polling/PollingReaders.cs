@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.Observer.Price.Problem;
+using dev.kaldiroglu.Observer.Price.Problem.Common;
+namespace dev.kaldiroglu.Observer.Price.Problem.Polling;
 
 /// <summary>
 /// Stage two: <b>the readers poll the feed.</b>

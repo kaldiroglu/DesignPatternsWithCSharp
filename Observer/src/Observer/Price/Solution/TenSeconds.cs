@@ -9,11 +9,11 @@ internal static class TenSeconds
     /// <summary>Stage three's readers poll ten times a second: 100 polls in ten seconds.</summary>
     internal static string Polling()
     {
-        var feed = new Problem.PriceFeed(100);
-        var chart = new Problem.Chart();
-        var ticker = new Problem.Ticker();
-        var alert = new Problem.PriceAlert(105);
-        var readers = new Problem.ChangeOnlyReaders(feed, chart, ticker, alert);
+        var feed = new Problem.Common.PriceFeed(100);
+        var chart = new Problem.Common.Chart();
+        var ticker = new Problem.Common.Ticker();
+        var alert = new Problem.Common.PriceAlert(105);
+        var readers = new Problem.ChangeOnly.ChangeOnlyReaders(feed, chart, ticker, alert);
         int readsBefore = feed.Reads;
         for (int tenth = 1; tenth <= 100; tenth++)
         {

@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Observer.Price.Problem;
+namespace dev.kaldiroglu.Observer.Price.Problem.Common;
 
 /// <summary>A reader of the price: draws every price it is given.</summary>
 public sealed class Chart

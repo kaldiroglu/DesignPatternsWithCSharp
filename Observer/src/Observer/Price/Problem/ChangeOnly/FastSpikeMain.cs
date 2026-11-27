@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.Observer.Price.Problem;
+using dev.kaldiroglu.Observer.Price.Problem.Common;
+namespace dev.kaldiroglu.Observer.Price.Problem.ChangeOnly;
 
 /// <summary>
 /// Stage three meets a fast spike. The screens poll ten times a second and act only on a

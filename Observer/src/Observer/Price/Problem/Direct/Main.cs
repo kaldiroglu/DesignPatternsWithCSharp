@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.Observer.Price.Problem;
+using dev.kaldiroglu.Observer.Price.Problem.Common;
+namespace dev.kaldiroglu.Observer.Price.Problem.Direct;
 
 /// <summary>
 /// Stage one: the feed calls every screen. Every price is seen, and the feed knows every
@@ -8,7 +9,7 @@ namespace dev.kaldiroglu.Observer.Price.Problem;
 /// Run it with
 /// <c>dotnet run --project src/Observer.Demo -- price-problem-stage-one</c>.
 /// </remarks>
-public static class StageOneMain
+public static class Main
 {
     public static void Run()
     {
