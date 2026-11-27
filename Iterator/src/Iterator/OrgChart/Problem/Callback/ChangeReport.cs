@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Iterator.OrgChart.Domain;
 
-namespace dev.kaldiroglu.Iterator.OrgChart.Problem;
+namespace dev.kaldiroglu.Iterator.OrgChart.Problem.Callback;
 
 /// <summary>
 /// "What changed after the reorganization?" — answered with stage three.

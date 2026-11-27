@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Iterator.OrgChart.Problem;
+namespace dev.kaldiroglu.Iterator.OrgChart.Problem.Callback;
 
 /// <summary>
 /// HR compares two charts. A callback walks one chart at a time, so the report copies both

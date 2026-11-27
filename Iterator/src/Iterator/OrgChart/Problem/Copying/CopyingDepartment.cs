@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Iterator.OrgChart.Domain;
 
-namespace dev.kaldiroglu.Iterator.OrgChart.Problem;
+namespace dev.kaldiroglu.Iterator.OrgChart.Problem.Copying;
 
 /// <summary>
 /// Stage two: <b>the department copies everyone into a new list.</b>

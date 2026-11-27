@@ -1,7 +1,9 @@
 namespace dev.kaldiroglu.Iterator.Tests.OrgChart.Problem;
 
 using dev.kaldiroglu.Iterator.OrgChart.Domain;
-using dev.kaldiroglu.Iterator.OrgChart.Problem;
+using dev.kaldiroglu.Iterator.OrgChart.Problem.Callback;
+using dev.kaldiroglu.Iterator.OrgChart.Problem.Copying;
+using dev.kaldiroglu.Iterator.OrgChart.Problem.OpenLists;
 using Xunit;
 
 /// <summary>

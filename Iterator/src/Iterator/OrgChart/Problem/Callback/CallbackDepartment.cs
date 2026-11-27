@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Iterator.OrgChart.Domain;
 
-namespace dev.kaldiroglu.Iterator.OrgChart.Problem;
+namespace dev.kaldiroglu.Iterator.OrgChart.Problem.Callback;
 
 /// <summary>
 /// Stage three: <b>the department walks itself and calls the caller back.</b>

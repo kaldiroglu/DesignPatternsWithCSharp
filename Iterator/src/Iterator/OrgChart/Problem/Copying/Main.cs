@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Iterator.OrgChart.Domain;
 
-namespace dev.kaldiroglu.Iterator.OrgChart.Problem;
+namespace dev.kaldiroglu.Iterator.OrgChart.Problem.Copying;
 
 /// <summary>
 /// Stage two: the department copies everyone into a new list, on every call.
@@ -9,7 +9,7 @@ namespace dev.kaldiroglu.Iterator.OrgChart.Problem;
 /// Run it with
 /// <c>dotnet run --project src/Iterator.Demo -- orgchart-problem-stage-two</c>.
 /// </remarks>
-public static class StageTwoMain
+public static class Main
 {
     public static void Run()
     {

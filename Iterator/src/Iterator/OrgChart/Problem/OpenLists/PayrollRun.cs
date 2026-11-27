@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Iterator.OrgChart.Domain;
 
-namespace dev.kaldiroglu.Iterator.OrgChart.Problem;
+namespace dev.kaldiroglu.Iterator.OrgChart.Problem.OpenLists;
 
 /// <summary>
 /// One caller of <see cref="OpenDepartment"/>. It needs everyone in the department, so it

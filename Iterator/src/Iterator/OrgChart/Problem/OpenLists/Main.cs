@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Iterator.OrgChart.Domain;
 
-namespace dev.kaldiroglu.Iterator.OrgChart.Problem;
+namespace dev.kaldiroglu.Iterator.OrgChart.Problem.OpenLists;
 
 /// <summary>
 /// Stage one: the department gives out its internal lists, so a caller can change them.
@@ -9,7 +9,7 @@ namespace dev.kaldiroglu.Iterator.OrgChart.Problem;
 /// Run it with
 /// <c>dotnet run --project src/Iterator.Demo -- orgchart-problem-stage-one</c>.
 /// </remarks>
-public static class StageOneMain
+public static class Main
 {
     public static void Run()
     {

@@ -3,10 +3,10 @@ using DepthFirstWithYield = dev.kaldiroglu.Iterator.OrgChart.Solution.DepthFirst
 using SampleCompany = dev.kaldiroglu.Iterator.OrgChart.Solution.SampleCompany;
 // Several example packages have runnable classes with the same name (Main, ChangeReportMain).
 // Aliases name them apart.
-using ProblemStageOne = dev.kaldiroglu.Iterator.OrgChart.Problem.StageOneMain;
-using ProblemStageTwo = dev.kaldiroglu.Iterator.OrgChart.Problem.StageTwoMain;
-using ProblemStageThree = dev.kaldiroglu.Iterator.OrgChart.Problem.StageThreeMain;
-using ProblemChangeReport = dev.kaldiroglu.Iterator.OrgChart.Problem.ChangeReportMain;
+using ProblemStageOne = dev.kaldiroglu.Iterator.OrgChart.Problem.OpenLists.Main;
+using ProblemStageTwo = dev.kaldiroglu.Iterator.OrgChart.Problem.Copying.Main;
+using ProblemStageThree = dev.kaldiroglu.Iterator.OrgChart.Problem.Callback.Main;
+using ProblemChangeReport = dev.kaldiroglu.Iterator.OrgChart.Problem.Callback.ChangeReportMain;
 using SolutionTwoOrders = dev.kaldiroglu.Iterator.OrgChart.Solution.TwoOrdersMain;
 using SolutionChangeReport = dev.kaldiroglu.Iterator.OrgChart.Solution.ChangeReportMain;
 using GofProblemMain = dev.kaldiroglu.Iterator.Gof.Problem.Main;

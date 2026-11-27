@@ -23,7 +23,7 @@ first difference, and lets a loop read a paged web service as if it were one lon
 
 | Namespace | What it shows |
 |---|---|
-| `Iterator.OrgChart` | The main worked example. A department has members and sub-departments. `Problem` is three naive stages — the department gives out its lists (`OpenDepartment`, with `PayrollRun` writing the recursion), copies everyone into a new list (`CopyingDepartment`), and walks itself with a callback (`CallbackDepartment`). Stage three cannot walk two charts side by side, so its `ChangeReport` copies both. `Solution` gives the department two iterators, `DepthFirstIterator` and `LevelOrderIterator`, and its `ChangeReport` moves two of them forward together. |
+| `Iterator.OrgChart` | The main worked example. A department has members and sub-departments. `Problem` is three naive stages, one namespace each — the department gives out its lists (`OpenLists`: `OpenDepartment`, with `PayrollRun` writing the recursion), copies everyone into a new list (`Copying`: `CopyingDepartment`), and walks itself with a callback (`Callback`: `CallbackDepartment`). Stage three cannot walk two charts side by side, so its `ChangeReport` copies both. `Solution` gives the department two iterators, `DepthFirstIterator` and `LevelOrderIterator`, and its `ChangeReport` moves two of them forward together. |
 | `Iterator.Gof` | GoF's own example (Design Patterns, pp. 257–271). `Problem.CursorList` keeps the cursor in the list, so a loop inside a loop makes 3 pairs instead of 9. `Solution` has GoF's `IIterator<T>` (`First`, `Next`, `IsDone`, `CurrentItem`), `AbstractList<T>` with `CreateIterator()`, `List<T>` and `ChainList<T>`, their iterators, `PrintEmployees`, and the internal iterator `ListTraverser<T>` with `PrintNEmployees`. |
 | `Iterator.FileSystem` | A `Directory` holds files, shortcuts, aliases and other directories, and gives out a `DirectoryIterator` that walks its own elements only. |
 | `Iterator.Hw` | The three homework exercises: every part in a bill of materials with its total quantity (`Bom.PartIterator`), the business days between two dates with no list behind them (`Calendar.BusinessDays`), and a paged source read one page at a time (`Paging.PagedIterator`). |
@@ -32,7 +32,7 @@ first difference, and lets a loop read a paged web service as if it were one lon
 
 **Where stage three fails.** `CallbackDepartment` copies nothing and offers two orders, but
 the department runs the walk. A report that must compare two charts cannot hold two walks
-at once, so `Problem.ChangeReport` copies both charts into lists first. GoF implementation
+at once, so `Problem.Callback.ChangeReport` copies both charts into lists first. GoF implementation
 issue 1 (who controls the iteration?) makes the same point.
 
 **An iterator over a tree remembers its path.** `DepthFirstIterator` keeps a stack of the
