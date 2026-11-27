@@ -119,6 +119,27 @@ public class ProblemTests
         Assert.Equal(6, kinds + channels);
     }
 
+    /// <summary>
+    /// Design 3 keeps the nine pair classes and adds one abstract base class per channel, so it
+    /// writes more classes than design 2, not fewer. The axes are counted from the bridge
+    /// namespace; the shape of design 3 is read from its one base class and one subclass.
+    /// </summary>
+    [Fact(DisplayName = "inherit the channel: a base class per channel plus a class per pair, twelve against nine")]
+    public void InheritanceAddsABaseClassPerChannel()
+    {
+        var kinds = TypeCensus.ConcreteImplementationsOf(ClassicNs, typeof(Notification));
+        var channels = TypeCensus.ConcreteImplementationsOf(ClassicNs, typeof(INotificationChannel));
+
+        // The base class is the channel, and it is abstract: one per channel.
+        Assert.True(typeof(EmailSender).IsAbstract);
+        // A subclass is one kind bound to that channel, and it cannot extend a second base,
+        // so every kind needs its own subclass under every channel's base.
+        Assert.Equal(typeof(EmailSender), typeof(EmailBoundUrgentNotification).BaseType);
+
+        Assert.Equal(9, kinds * channels);              // design 2: a class per pair
+        Assert.Equal(12, channels + kinds * channels);  // design 3: three base classes and the nine pairs
+    }
+
     // ------------------------------------------------ design 3: inherit the channel
 
     [Fact(DisplayName = "inherit the channel: it works, and it ignores what the user asked for")]
