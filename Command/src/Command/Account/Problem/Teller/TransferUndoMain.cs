@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Command.Account.Domain;
 
-namespace dev.kaldiroglu.Command.Account.Problem;
+namespace dev.kaldiroglu.Command.Account.Problem.Teller;
 
 /// <summary>Stage three: the teller transfers 300, and one undo takes back only half of it.</summary>
 /// <remarks>

@@ -33,9 +33,9 @@ public static class Program
 {
     private static readonly Dictionary<string, (string Group, Action Run)> Examples = new()
     {
-        ["account-problem-stage-one"] = ("THE TELLER", AccountProblem.StageOneMain.Run),
-        ["account-problem-stage-two"] = ("THE TELLER", AccountProblem.StageTwoMain.Run),
-        ["account-problem-transfer-undo"] = ("THE TELLER", AccountProblem.TransferUndoMain.Run),
+        ["account-problem-stage-one"] = ("THE TELLER", AccountProblem.LastMove.Main.Run),
+        ["account-problem-stage-two"] = ("THE TELLER", AccountProblem.History.Main.Run),
+        ["account-problem-transfer-undo"] = ("THE TELLER", AccountProblem.Teller.TransferUndoMain.Run),
         ["account-transfer"] = ("THE TELLER", AccountSolution.TransferMain.Run),
         ["account-close-out"] = ("THE TELLER", AccountSolution.CloseOutMain.Run),
         ["account-standing-orders"] = ("THE TELLER", AccountSolution.StandingOrdersMain.Run),

@@ -138,9 +138,9 @@ The runner has one entry for each slide that runs code:
 
 | Entry | Class | What it prints |
 |---|---|---|
-| `account-problem-stage-one` | `Account.Problem.StageOneMain` | Two undos leave 1500.00: the second undo did nothing |
-| `account-problem-stage-two` | `Account.Problem.StageTwoMain` | Both steps undone, and the journal |
-| `account-problem-transfer-undo` | `Account.Problem.TransferUndoMain` | One undo after a transfer takes back only the deposit |
+| `account-problem-stage-one` | `Account.Problem.LastMove.Main` | Two undos leave 1500.00: the second undo did nothing |
+| `account-problem-stage-two` | `Account.Problem.History.Main` | Both steps undone, and the journal |
+| `account-problem-transfer-undo` | `Account.Problem.Teller.TransferUndoMain` | One undo after a transfer takes back only the deposit |
 | `account-transfer` | `Account.Solution.TransferMain` | One undo takes back the whole transfer |
 | `account-close-out` | `Account.Solution.CloseOutMain` | Close out 750.00, undo, and 750.00 come back |
 | `account-standing-orders` | `Account.Solution.StandingOrdersMain` | Three orders wait until the night run |

@@ -5,7 +5,10 @@ namespace dev.kaldiroglu.Command.Tests.Account;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using dev.kaldiroglu.Command.Account.Domain;
-using dev.kaldiroglu.Command.Account.Problem;
+using dev.kaldiroglu.Command.Account.Problem.Common;
+using dev.kaldiroglu.Command.Account.Problem.History;
+using dev.kaldiroglu.Command.Account.Problem.LastMove;
+using dev.kaldiroglu.Command.Account.Problem.Teller;
 using Xunit;
 
 /// <summary>
@@ -127,7 +130,7 @@ public class ProblemTests
     [Fact(DisplayName = "stage two: every operation lives in three places")]
     public void EveryOperationIsThreeEdits()
     {
-        var code = CodeOf(Source + "HistoryAccount.cs");
+        var code = CodeOf(Source + "History/HistoryAccount.cs");
 
         // One switch to undo, one to redo, and each kind is a branch in both.
         Assert.Equal(2, SourceText.CountOf(code, "switch ("));
@@ -158,7 +161,7 @@ public class ProblemTests
     [Fact(DisplayName = "stage three: the switches have moved into the teller, and there are still two")]
     public void TheSwitchesMoved()
     {
-        var code = CodeOf(Source + "Teller.cs");
+        var code = CodeOf(Source + "Teller/Teller.cs");
 
         Assert.Equal(2, SourceText.CountOf(code, "switch ("));
         Assert.Equal(2 * Enum.GetValues<Kind>().Length, SourceText.CountOf(code, "case "));
@@ -193,7 +196,7 @@ public class ProblemTests
     [Fact(DisplayName = "the reversal: transfer adds no branch, which is exactly why it breaks")]
     public void TheTransferReusesAndRecordsTwice()
     {
-        var code = CodeOf(Source + "Teller.cs");
+        var code = CodeOf(Source + "Teller/Teller.cs");
         var start = code.IndexOf("public void Transfer", StringComparison.Ordinal);
         var end = code.IndexOf("public void Undo", StringComparison.Ordinal);
         var transfer = code[start..end];
@@ -206,18 +209,18 @@ public class ProblemTests
 
     // ------------------------------------------------------------ the classes the slides run
 
-    [Fact(DisplayName = "StageOneMain, run on p12: the second undo does nothing")]
+    [Fact(DisplayName = "stage one's Main, run on p12: the second undo does nothing")]
     public void StageOneMainPrints() =>
         Assert.Equal(["Stage one: deposit 500, withdraw 200, undo twice. Balance: 1500.00"
                       + " (the second undo did nothing)"],
-            Printed.By(StageOneMain.Run));
+            Printed.By(global::dev.kaldiroglu.Command.Account.Problem.LastMove.Main.Run));
 
-    [Fact(DisplayName = "StageTwoMain, run on p13: both steps undone, and the journal")]
+    [Fact(DisplayName = "stage two's Main, run on p13: both steps undone, and the journal")]
     public void StageTwoMainPrints() =>
         Assert.Equal(["Stage two: the same steps. Balance: 1000.00",
                 "Stage two journal: [deposit 500.00, withdraw 200.00, undo withdraw 200.00,"
                 + " undo deposit 500.00]"],
-            Printed.By(StageTwoMain.Run));
+            Printed.By(global::dev.kaldiroglu.Command.Account.Problem.History.Main.Run));
 
     [Fact(DisplayName = "TransferUndoMain, run on p17: one undo takes back only the deposit")]
     public void TransferUndoMainPrints() =>

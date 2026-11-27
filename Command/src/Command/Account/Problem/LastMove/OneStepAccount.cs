@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Command.Account.Problem;
+namespace dev.kaldiroglu.Command.Account.Problem.LastMove;
 
 using dev.kaldiroglu.Command.Account.Domain;
 

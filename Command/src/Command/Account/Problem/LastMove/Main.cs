@@ -1,13 +1,13 @@
 using dev.kaldiroglu.Command.Account.Domain;
 
-namespace dev.kaldiroglu.Command.Account.Problem;
+namespace dev.kaldiroglu.Command.Account.Problem.LastMove;
 
 /// <summary>Stage one: the account remembers only its last move, so a second undo does nothing.</summary>
 /// <remarks>
 /// Run it with
 /// <c>dotnet run --project src/Command.Demo -- account-problem-stage-one</c>.
 /// </remarks>
-public static class StageOneMain
+public static class Main
 {
     public static void Run()
     {

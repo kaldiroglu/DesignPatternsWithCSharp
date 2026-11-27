@@ -1,13 +1,13 @@
 using dev.kaldiroglu.Command.Account.Domain;
 
-namespace dev.kaldiroglu.Command.Account.Problem;
+namespace dev.kaldiroglu.Command.Account.Problem.History;
 
 /// <summary>Stage two: the account keeps a history, so both steps can be undone.</summary>
 /// <remarks>
 /// Run it with
 /// <c>dotnet run --project src/Command.Demo -- account-problem-stage-two</c>.
 /// </remarks>
-public static class StageTwoMain
+public static class Main
 {
     public static void Run()
     {

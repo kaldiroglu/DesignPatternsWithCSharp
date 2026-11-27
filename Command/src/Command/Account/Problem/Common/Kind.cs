@@ -1,4 +1,4 @@
-namespace dev.kaldiroglu.Command.Account.Problem;
+namespace dev.kaldiroglu.Command.Account.Problem.Common;
 
 /// <summary>
 /// The operations a teller can perform, as names.

@@ -1,4 +1,5 @@
-namespace dev.kaldiroglu.Command.Account.Problem;
+using dev.kaldiroglu.Command.Account.Problem.Common;
+namespace dev.kaldiroglu.Command.Account.Problem.Teller;
 
 using dev.kaldiroglu.Command.Account.Domain;
 
