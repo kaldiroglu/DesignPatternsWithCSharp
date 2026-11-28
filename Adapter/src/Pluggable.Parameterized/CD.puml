@@ -1,6 +1,6 @@
 ' Model: Claude Opus 4.8 (1M context)
 ' Created: 2026-07-04
-' Pluggable technique (c) — parameterized / lambdas (GoF p.143).
+' Pluggable technique (c) — parameterized / lambdas (GoF p.145).
 ' Models PluggablePowerAdapter.cs in this folder.
 
 @startuml pluggable-c-parameterized

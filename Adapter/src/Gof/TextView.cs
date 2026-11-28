@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Adapter.Gof;
 
 /// <summary>
-/// <b>Adaptee</b> participant (GoF p. 146).
+/// <b>Adaptee</b> participant (GoF p. 141 / Sample Code p. 146).
 ///
 /// <para>An existing, useful class for displaying and editing text. It is perfectly good code
 /// - we do not want to change it - but its interface is <i>incompatible</i> with

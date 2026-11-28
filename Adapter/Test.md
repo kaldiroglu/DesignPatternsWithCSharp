@@ -25,7 +25,7 @@ count the calls it forwards; where it exposes state, the tests assert the state 
 | `ParameterizedTests` | `Pluggable.Parameterized` (c) | `PluggablePowerAdapter` runs the injected `Action` blocks once each, and keeps two operations correct on one toggle: a second `TurnOn` or `TurnOff` does nothing |
 | `SlideRunsTests` | the four programs the slides name | each one returns normally and prints the lines the slide quotes; the runs happen in this process |
 
-**18 tests total.**
+**19 tests total.**
 
 ## Notes
 

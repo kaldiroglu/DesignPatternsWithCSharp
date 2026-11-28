@@ -3,7 +3,7 @@ using dev.kaldiroglu.Adapter.Gof;
 namespace dev.kaldiroglu.Adapter.Gof.Pluggable;
 
 /// <summary>
-/// <b>Pluggable adapter</b>, parameterized form - GoF technique (c), p. 143.
+/// <b>Pluggable adapter</b>, parameterized form - GoF technique (c), p. 145.
 ///
 /// <para>A single adapter class turns <i>any</i> object into a <see cref="Shape"/>: instead of
 /// writing a new adapter subclass per adaptee, the adaptation for the <b>narrow interface</b>

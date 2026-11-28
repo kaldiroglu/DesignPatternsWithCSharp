@@ -3,7 +3,7 @@ using dev.kaldiroglu.Adapter.Gof.ClassAdapter;
 namespace dev.kaldiroglu.Adapter.Gof;
 
 /// <summary>
-/// <b>Client</b> participant (GoF p. 146).
+/// <b>Client</b> participant (GoF p. 141).
 ///
 /// <para>The drawing editor collaborates with everything through the <see cref="Shape"/> interface.
 /// It never learns that some of those shapes are really <see cref="TextView"/>s underneath - that

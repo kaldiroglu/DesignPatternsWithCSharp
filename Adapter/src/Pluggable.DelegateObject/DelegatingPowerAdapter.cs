@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Adapter.Pluggable.DelegateObject;
 
 /// <summary>
-/// <b>Pluggable adapter via a delegate object</b> &ndash; GoF technique (b), p. 143. One adapter
+/// <b>Pluggable adapter via a delegate object</b> &ndash; GoF technique (b), p. 144. One adapter
 /// class serves any adaptee: swap the <see cref="PowerDelivery"/> delegate to re-target, no subclassing.
 /// </summary>
 public sealed class DelegatingPowerAdapter : TurkishPowerSource

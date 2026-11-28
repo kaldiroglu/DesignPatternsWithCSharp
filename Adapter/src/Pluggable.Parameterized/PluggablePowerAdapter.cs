@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Adapter.Pluggable.Parameterized;
 
 /// <summary>
-/// <b>Pluggable adapter</b>, parameterized form &ndash; GoF technique (c), p. 143.
+/// <b>Pluggable adapter</b>, parameterized form &ndash; GoF technique (c), p. 145.
 ///
 /// <para>One adapter class adapts <i>any</i> foreign source to <see cref="TurkishPowerSource"/>. The narrow
 /// interface is just "turn on" / "turn off", supplied as <see cref="System.Action"/> blocks. This replaces the
