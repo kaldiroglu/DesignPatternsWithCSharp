@@ -7,7 +7,8 @@ namespace dev.kaldiroglu.Decorator.Middleware.Solution.Functional;
 /// <para>
 /// This works only because <see cref="IPriceFeed"/> has one method: a lambda can satisfy
 /// it, so there is no decorator class at all — abstract or concrete. GoF point this way in
-/// implementation issue 2 (p. 179), which permits merging the abstract Decorator's
+/// implementation issue 2 (omitting the abstract Decorator class, p. 179), which permits
+/// merging the abstract Decorator's
 /// forwarding into the concrete one; a lambda takes that to its limit.
 /// </para>
 /// </summary>

@@ -38,4 +38,48 @@ public class SubclassChainTests
 
         Assert.Equal(2, vendor.CallCount);
     }
+
+    [Fact(DisplayName = "flags: five boolean parameters are the 32 configurations the run prints")]
+    public void FlagsRunCountsWhatItPrints()
+    {
+        var switches = SwitchCount();
+
+        Assert.Equal(32, 1 << switches);
+        Assert.Contains($"{switches} booleans = {1 << switches} configurations", Printed.By("Decorator.Demo", "flags"));
+    }
+
+    [Fact(DisplayName = "subclasses: one class per concern in every order is 325 for the five concerns")]
+    public void SubclassesRunCountsWhatItPrints()
+    {
+        var concerns = SwitchCount();
+
+        Assert.Equal(4, PermutationsUpTo(2));
+        Assert.Equal(15, PermutationsUpTo(3));
+        Assert.Equal(64, PermutationsUpTo(4));
+        Assert.Equal(325, PermutationsUpTo(concerns));
+        Assert.Contains($"covering {concerns} concerns in every order would take {PermutationsUpTo(concerns)} classes",
+            Printed.By("Decorator.Demo", "subclasses"));
+    }
+
+    /// <summary>The boolean parameters of FlaggedPriceFeed's constructor: one switch per concern.</summary>
+    private static int SwitchCount() =>
+        typeof(FlaggedPriceFeed).GetConstructors().Single().GetParameters().Count(p => p.ParameterType == typeof(bool));
+
+    /// <summary>Every non-empty selection of n concerns, in every order: the sum over k of n!/(n-k)!.</summary>
+    private static int PermutationsUpTo(int n)
+    {
+        var total = 0;
+        for (var k = 1; k <= n; k++)
+        {
+            var arrangements = 1;
+            for (var i = 0; i < k; i++)
+            {
+                arrangements *= n - i;
+            }
+
+            total += arrangements;
+        }
+
+        return total;
+    }
 }

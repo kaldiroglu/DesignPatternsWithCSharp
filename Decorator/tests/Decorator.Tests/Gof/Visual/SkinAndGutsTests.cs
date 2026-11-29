@@ -8,7 +8,7 @@ namespace dev.kaldiroglu.Decorator.Tests.Gof.Visual;
 
 /// <summary>
 /// GoF implementation issue 4, "changing the skin of an object versus changing its guts"
-/// (p. 180), on the book's own border example. Both designs draw the same borders. What
+/// (pp. 179–180), on the book's own border example. Both designs draw the same borders. What
 /// differs is what a fourth style costs.
 /// </summary>
 public class SkinAndGutsTests

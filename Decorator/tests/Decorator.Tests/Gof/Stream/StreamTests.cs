@@ -9,8 +9,8 @@ using SolutionSocket = dev.kaldiroglu.Decorator.Gof.Stream.Solution.SocketStream
 namespace dev.kaldiroglu.Decorator.Tests.Gof.Stream;
 
 /// <summary>
-/// GoF's second Sample Code example. The same pattern with no graphics in it at all, which
-/// is why the book gives two.
+/// GoF's stream example, from Known Uses (pp. 183–184). The same pattern with no graphics in
+/// it at all.
 /// </summary>
 public class StreamTests
 {
@@ -66,14 +66,63 @@ public class StreamTests
         Assert.Equal("cafe", file.Contents());
     }
 
+    private const string ProblemNamespace = "dev.kaldiroglu.Decorator.Gof.Stream.Problem";
+    private const string SolutionNamespace = "dev.kaldiroglu.Decorator.Gof.Stream.Solution";
+
     [Fact(DisplayName = "two axes: transformations x destinations, added instead of multiplied")]
     public void TheArithmetic()
     {
-        // Problem: FileStream, SocketStream, CompressingFileStream, ASCII7FileStream,
-        //          CompressingASCII7FileStream, CompressingSocketStream = 6 for 2 x 2.
-        // Solution: 2 destinations + 2 transformations + 1 base = 5, and every pairing
-        //          and order of them is free.
-        Assert.Equal(6, 2 * 2 + 2);   // m x n, plus the two bare destinations
-        Assert.Equal(5, 2 + 2 + 1);   // m + n
+        var streamType = typeof(global::dev.kaldiroglu.Decorator.Gof.Stream.Stream);
+
+        // Problem: every combination is a concrete subclass of a destination.
+        // Solution: the destinations and one decorator per transformation, plus the abstract
+        // StreamDecorator, which is not counted because it is not concrete.
+        Assert.Equal(6, Census.ConcreteSubtypes(ProblemNamespace, streamType).Count);
+        Assert.Equal(4, Census.ConcreteSubtypes(SolutionNamespace, streamType).Count);
+    }
+
+    [Fact(DisplayName = "gof-stream-problem: the counts it prints are counted from the namespace")]
+    public void ProblemRunCountsWhatItPrints()
+    {
+        var streamType = typeof(global::dev.kaldiroglu.Decorator.Gof.Stream.Stream);
+        var classes = Census.ConcreteSubtypes(ProblemNamespace, streamType).Count;
+        var destinations = Census.In(ProblemNamespace).Count(t => t.BaseType == streamType);
+        var transformations = typeof(global::dev.kaldiroglu.Decorator.Gof.Stream.Codecs)
+            .GetMethods(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)
+            .Count(m => m.ReturnType == typeof(string));
+
+        Assert.Equal(2, destinations);
+        Assert.Equal(2, transformations);
+
+        var printed = Printed.By("Decorator.Demo", "gof-stream-problem");
+        Assert.Contains($"{Census.Capitalized(classes)} classes exist to cover {Census.Word(destinations)} "
+                        + $"destinations and {Census.Word(transformations)} transformations.", printed);
+        Assert.Contains($"would be {Census.Word(destinations)} classes more, one for each destination.", printed);
+    }
+
+    [Fact(DisplayName = "gof-stream-problem: the socket stream repeats the file stream's body, and the printed pair differs")]
+    public void TheRepeatedBodyIsTheOneNamed()
+    {
+        var file = Census.MemberText("Gof/Stream/Problem/CompressingFileStream.cs", "HandleBufferFull");
+        var socket = Census.MemberText("Gof/Stream/Problem/CompressingSocketStream.cs", "HandleBufferFull");
+        var both = Census.MemberText("Gof/Stream/Problem/CompressingASCII7FileStream.cs", "HandleBufferFull");
+
+        Assert.Equal(file, socket);
+        Assert.NotEqual(both, socket);
+        Assert.NotEqual(typeof(CompressingFileStream).BaseType, typeof(CompressingSocketStream).BaseType);
+
+        var printed = Printed.By("Decorator.Demo", "gof-stream-problem");
+        Assert.Contains("CompressingSocketStream repeats the body of CompressingFileStream; only\n"
+                        + "the base class differs.", printed);
+    }
+
+    [Fact(DisplayName = "gof-stream: the four classes it prints are the concrete streams of the namespace")]
+    public void SolutionRunCountsWhatItPrints()
+    {
+        var classes = Census.ConcreteSubtypes(SolutionNamespace,
+            typeof(global::dev.kaldiroglu.Decorator.Gof.Stream.Stream)).Count;
+
+        Assert.Contains($"{Census.Capitalized(classes)} classes cover every destination",
+            Printed.By("Decorator.Demo", "gof-stream"));
     }
 }

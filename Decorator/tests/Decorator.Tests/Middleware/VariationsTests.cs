@@ -115,4 +115,21 @@ public class VariationsTests
         Assert.Equal(1.00m, first.QuoteFor("SKU-1").Amount);
         Assert.Equal(2.00m, second.QuoteFor("SKU-1").Amount);
     }
+
+    [Fact(DisplayName = "functional: the caching middleware uses an entry until just before the time limit, and not at the limit")]
+    public void CachingTimeLimitBoundary()
+    {
+        var clock = IClock.Manual();
+        var supplier = SimulatedRemotePriceFeed.WithDefaults(clock);
+        IPriceFeed feed = global::dev.kaldiroglu.Decorator.Middleware.Solution.Functional.Middleware.Caching(clock, Ttl)(supplier);
+
+        feed.QuoteFor(Sku);                          // a miss; the entry is stored now
+        clock.Advance(Ttl - TimeSpan.FromTicks(1));
+        feed.QuoteFor(Sku);                          // one tick before the limit: a hit
+        Assert.Equal(1, supplier.CallCount);
+
+        clock.Advance(TimeSpan.FromTicks(1));
+        feed.QuoteFor(Sku);                          // exactly at the limit: a miss
+        Assert.Equal(2, supplier.CallCount);
+    }
 }

@@ -64,13 +64,17 @@ public static class GofExamples
         Console.WriteLine($"CompressingSocketStream     -> {socket.Contents()}");
         Console.WriteLine(
             """
-            Six classes exist to cover two destinations and two transformations, and
-            the two bodies above are identical apart from their base class. The pair
-            in the other order would be two classes more.
+            Six classes exist to cover two destinations and two transformations.
+            CompressingSocketStream repeats the body of CompressingFileStream; only
+            the base class differs. The other order of the two transformations
+            would be two classes more, one for each destination.
             """);
     }
 
-    /// <summary>GoF's client code on p. 184: one chain over a file, one decorator over a socket.</summary>
+    /// <summary>
+    /// GoF's client code for the stream example (Known Uses, p. 184): one chain over a file, one
+    /// decorator over a socket.
+    /// </summary>
     public static void StreamSampleCode()
     {
         var file = new StreamSolutions.FileStream();

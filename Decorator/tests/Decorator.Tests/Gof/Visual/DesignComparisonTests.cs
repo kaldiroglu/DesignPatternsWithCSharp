@@ -52,7 +52,7 @@ public class DesignComparisonTests
                 new ScrollDecorator(new BorderDecorator(new SolutionTextView(5, 2, Text)))));
     }
 
-    [Fact(DisplayName = "GoF Consequence 1: a responsibility can be added twice")]
+    [Fact(DisplayName = "GoF consequence 1 (more flexibility than static inheritance): a responsibility can be added twice")]
     public void ABorderTwiceOver()
     {
         var twice = IVisualComponent.Render(
@@ -64,16 +64,62 @@ public class DesignComparisonTests
     [Fact(DisplayName = "the difference is in what a third embellishment would cost")]
     public void CostOfTheNextEmbellishment()
     {
-        // Problem: TextView, BorderedTextView, ScrolledTextView, BorderedScrolledTextView,
-        //          ScrolledBorderedTextView = 5 classes for 2 embellishments.
-        // Solution: TextView, Decorator, BorderDecorator, ScrollDecorator = 4 classes, and
-        //          every combination and order of a third comes free.
-        const int problemClassesForTwo = 5;
-        const int solutionClassesForTwo = 4;
-        const int problemClassesForThree = 16; // 1 + sum over k of 3!/(3-k)! = 1 + 3 + 6 + 6
-        const int solutionClassesForThree = 5;
+        // Problem: the plain view and one subclass for each embellishment in each order.
+        // Solution: the plain view, the abstract Decorator and one decorator for each
+        // embellishment, whatever the order.
+        var problemClasses = Census.In(ProblemNamespace).Count(t => t.IsClass);
+        var solutionClasses = Census.In(SolutionNamespace).Count(t => t.IsClass);
+        var decorators = Census.In(SolutionNamespace)
+            .Count(t => t.BaseType == typeof(global::dev.kaldiroglu.Decorator.Gof.Visual.Solution.Decorator));
 
-        Assert.Equal(11, problemClassesForThree - problemClassesForTwo);
-        Assert.Equal(1, solutionClassesForThree - solutionClassesForTwo);
+        Assert.Equal(5, problemClasses);
+        Assert.Equal(4, solutionClasses);
+        Assert.Equal(2, decorators);
+        Assert.Equal(11, ClassesFor(3) - problemClasses);
+        Assert.Equal(2 + decorators, solutionClasses);
+    }
+
+    [Fact(DisplayName = "gof-visual-problem: the counts it prints are counted from the namespace")]
+    public void ProblemRunCountsWhatItPrints()
+    {
+        var subclasses = Census.In(ProblemNamespace)
+            .Where(t => t != typeof(ProblemTextView) && typeof(ProblemTextView).IsAssignableFrom(t))
+            .ToList();
+        var embellishments = subclasses.Count(t => t.BaseType == typeof(ProblemTextView));
+        var withScrollbar = Census.In(ProblemNamespace)
+            .Count(t => t.GetMethod("DrawScrollbar",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static
+                | System.Reflection.BindingFlags.DeclaredOnly) is not null);
+        var more = ClassesFor(embellishments + 1) - ClassesFor(embellishments);
+
+        Assert.Equal(1 + subclasses.Count, ClassesFor(embellishments));
+        Assert.Equal(3, withScrollbar);
+
+        var printed = Printed.By("Decorator.Demo", "gof-visual-problem");
+        Assert.Contains($"{Census.Capitalized(subclasses.Count)} subclasses for {Census.Word(embellishments)} "
+                        + "embellishments", printed);
+        Assert.Contains($"the scrollbar is written out\n{Census.Word(withScrollbar)} times.", printed);
+        Assert.Contains($"A third embellishment would need {Census.Word(more)} more classes.", printed);
+    }
+
+    private const string ProblemNamespace = "dev.kaldiroglu.Decorator.Gof.Visual.Problem";
+    private const string SolutionNamespace = "dev.kaldiroglu.Decorator.Gof.Visual.Solution";
+
+    /// <summary>The plain view plus one class for every non-empty selection of n, in every order.</summary>
+    private static int ClassesFor(int n)
+    {
+        var total = 1;
+        for (var k = 1; k <= n; k++)
+        {
+            var arrangements = 1;
+            for (var i = 0; i < k; i++)
+            {
+                arrangements *= n - i;
+            }
+
+            total += arrangements;
+        }
+
+        return total;
     }
 }

@@ -32,8 +32,8 @@ recursion is the pattern.
 |---|---|
 | `Decorator.Toast` | An Ayvalık toast shop. `Problem` welds a price into each combination; `Solution` gives each topping a class and prices every one of them. |
 | `Decorator.Middleware` | A price feed with logging, retries, caching and a rate limit. Three naive designs, five classic decorators, and two variations. |
-| `Decorator.Gof.Visual` | GoF's own example (Design Patterns, pp. 175–181): borders and scrollbars around a `TextView`, plus the *skin versus guts* variation. |
-| `Decorator.Gof.Stream` | GoF's second example (pp. 182–184): compression and 7-bit encoding over a file or a socket. Two axes, added instead of multiplied. |
+| `Decorator.Gof.Visual` | GoF's own example (Design Patterns, Motivation and Sample Code, pp. 175–182): borders and scrollbars around a `TextView`, plus the *skin versus guts* variation. |
+| `Decorator.Gof.Stream` | GoF's stream example (Known Uses, pp. 183–184): compression and 7-bit encoding over a file or a socket. Two axes, added instead of multiplied. |
 | `Decorator.Io` | The pattern in the standard library, measured: `BinaryWriter` over `BufferedStream` over a file, then a `GZipStream` added as one more layer. |
 | `Decorator.Hw` | The three homework exercises: a fee engine, an invoice pipeline and combat power-ups. |
 
@@ -41,17 +41,21 @@ recursion is the pattern.
 
 **Order is part of the meaning, and the tests measure it.** A voucher is a subtraction, so
 where value-added tax sits relative to it changes the tax charged; a percentage discount is
-a multiplication, so its position changes nothing. Encrypted bytes do not compress, so
+a multiplication, so its position changes nothing before rounding (on a basket of 0.05 the
+rounding at each step gives 0.06 one way and 0.05 the other). Encrypted bytes do not compress, so
 compressing outside encryption produces a larger file than compressing inside. A checksum
 has to cover the bytes that actually travel, so it belongs outermost. None of these is a
 matter of taste.
 
-**A decorator need not forward exactly once.** `CachingPriceFeed` forwards zero times on a
-hit; `RetryingPriceFeed` forwards several. `Berserk` never asks what is beneath it at all —
-a fighter under double damage and poison still hits for the berserk figure — and it is a
-decorator all the same.
+**A decorator need not forward exactly once.** GoF's Collaborations (p. 178) say a decorator
+forwards the request and "may optionally perform additional operations before and after
+forwarding the request"; "optionally" is about the extra operations. These decorators go
+further than the book: `CachingPriceFeed` forwards zero times on a hit, and
+`RetryingPriceFeed` forwards several. `Berserk` never asks what is beneath it at all — a
+fighter under double damage and poison still hits for the berserk figure. It has the
+structure of a decorator, but it is outside what the book describes.
 
-**GoF's third consequence, stated plainly.** A decorated feed is not the same object as the
+**GoF consequence 3 (a decorator and its component aren't identical), stated plainly.** A decorated feed is not the same object as the
 feed. Anything that compares by reference identity, or reaches for a concrete type, breaks
 — and a test asserts exactly that rather than describing it.
 
@@ -108,7 +112,7 @@ cd "~/Development/NET/Design Patterns/Design Patterns with CSharp/Decorator"
 # build everything
 ~/.dotnet/dotnet build
 
-# the tests — 53 of them
+# the tests — 82 of them
 ~/.dotnet/dotnet test tests/Decorator.Tests
 
 # every example, in the order the course presents them

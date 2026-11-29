@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Decorator.Gof.Visual.Problem;
 
 /// <summary>
-/// BEFORE: the class every embellishment has to subclass. GoF p. 175.
+/// BEFORE: the class every embellishment has to subclass. GoF Motivation, p. 176.
 /// </summary>
 public class TextView
 {

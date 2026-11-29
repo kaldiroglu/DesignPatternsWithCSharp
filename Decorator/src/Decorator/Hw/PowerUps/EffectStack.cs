@@ -6,8 +6,10 @@ namespace dev.kaldiroglu.Decorator.Hw.PowerUps;
 /// <para>
 /// You do not. A chain is built by nesting, so removing a link from the middle means
 /// rebuilding it from the parts — and nobody holds the parts. So this class holds them:
-/// it keeps the list of active effects and rebuilds the chain whenever it is asked. That
-/// is GoF's liability, felt in your own hands rather than read off a slide.
+/// it keeps the list of active effects and rebuilds the chain whenever it is asked.
+/// GoF consequence 1 (more flexibility than static inheritance, p. 178) says responsibilities
+/// can be "added and removed at run-time simply by attaching and detaching them". Attaching
+/// really is simple; detaching costs this class.
 /// </para>
 /// </summary>
 public sealed class EffectStack : ICombatant

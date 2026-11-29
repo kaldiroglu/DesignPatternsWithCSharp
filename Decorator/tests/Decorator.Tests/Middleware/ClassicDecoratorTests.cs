@@ -60,6 +60,25 @@ public class ClassicDecoratorTests
         Assert.Equal(1, cache.Misses);
     }
 
+    [Fact(DisplayName = "caching: an entry is used until just before the time limit, and not at the limit")]
+    public void CachingTimeLimitBoundary()
+    {
+        var cache = new CachingPriceFeed(_supplier, _clock, Ttl);
+
+        cache.QuoteFor(Sku);                         // a miss; the entry is stored now
+        _clock.Advance(Ttl - TimeSpan.FromTicks(1));
+        cache.QuoteFor(Sku);                         // one tick before the limit: a hit
+        Assert.Equal(1, _supplier.CallCount);
+        Assert.Equal(1, cache.Hits);
+        Assert.Equal(1, cache.Misses);
+
+        _clock.Advance(TimeSpan.FromTicks(1));
+        cache.QuoteFor(Sku);                         // exactly at the limit: a miss
+        Assert.Equal(2, _supplier.CallCount);
+        Assert.Equal(1, cache.Hits);
+        Assert.Equal(2, cache.Misses);
+    }
+
     [Fact(DisplayName = "rate limiting: refuses once the quota is spent")]
     public void RateLimiting()
     {
@@ -131,7 +150,7 @@ public class ClassicDecoratorTests
         Assert.Equal(supplierA.CallCount, supplierB.CallCount); // identical supplier traffic
     }
 
-    [Fact(DisplayName = "GoF Consequence 3: the decorated feed is not the same object as the feed")]
+    [Fact(DisplayName = "GoF consequence 3 (a decorator and its component aren't identical): the decorated feed is a different object")]
     public void IdentityIsNotPreserved()
     {
         IPriceFeed decorated = new RetryingPriceFeed(_supplier, 3);

@@ -30,13 +30,26 @@ public class FeeEngineTests
         Assert.Equal(2.00m, unlawful.Amount() - lawful.Amount()); // the VAT on the voucher
     }
 
-    [Fact(DisplayName = "a percentage discount is a multiplication, so its position changes nothing")]
+    [Fact(DisplayName = "a percentage discount is a multiplication, so on this subtotal its position changes nothing")]
     public void APercentageDiscountCommutes()
     {
         var outside = new ValueAddedTax(new PromotionalDiscount(Subtotal(), "10"), "20");
         var inside = new PromotionalDiscount(new ValueAddedTax(Subtotal(), "20"), "10");
 
         Assert.Equal(outside.Amount(), inside.Amount());
+    }
+
+    [Fact(DisplayName = "with a percentage discount, rounding at each step can still move the total by one kuruş")]
+    public void RoundingCanSeparateTheTwoOrders()
+    {
+        var basket = new BasketTotal("0.05");
+        var outside = new ValueAddedTax(new PromotionalDiscount(basket, "10"), "20");
+        var inside = new PromotionalDiscount(new ValueAddedTax(basket, "20"), "10");
+
+        // 0.05 x 0.90 = 0.045, rounded away from zero to 0.05, then x 1.20 = 0.06.
+        // 0.05 x 1.20 = 0.06, then x 0.90 = 0.054, rounded to 0.05.
+        Assert.Equal(0.06m, outside.Amount());
+        Assert.Equal(0.05m, inside.Amount());
     }
 
     [Fact(DisplayName = "a voucher never takes a charge below zero")]

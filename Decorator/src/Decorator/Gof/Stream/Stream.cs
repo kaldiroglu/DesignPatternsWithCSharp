@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Decorator.Gof.Stream;
 
 /// <summary>
-/// GoF's second Sample Code example (pp. 182–184): a stream that buffers what is put into
+/// GoF's stream example (Known Uses, pp. 183–184): a stream that buffers what is put into
 /// it and hands the buffer on when it is full.
 /// </summary>
 public abstract class Stream

@@ -6,7 +6,8 @@ namespace dev.kaldiroglu.Decorator.Gof.Visual.SkinAndGuts;
 /// The same border, with the styling decision moved into an <see cref="IBorderStyle"/>.
 /// <para>
 /// Both patterns are present, doing different jobs — which is the point of GoF
-/// implementation issue 4 (p. 180). <b>Decorator, the skin:</b> this class wraps a
+/// implementation issue 4 (changing the skin of an object versus changing its guts,
+/// pp. 179–180). <b>Decorator, the skin:</b> this class wraps a
 /// component that is unaware of it. <b>Strategy, the guts:</b> this class <i>was</i>
 /// designed with a hook and holds the object that fills it, so a fourth border style is a
 /// new class and nothing here changes.

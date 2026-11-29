@@ -23,8 +23,20 @@ public class ToastTests
     [Fact(DisplayName = "a class per combination: 2^5 - 1 = 31 for five toppings")]
     public void TheCombinatorialCount()
     {
-        Assert.Equal(31, (1 << 5) - 1);
-        Assert.Equal(31, 5 + 10 + 10 + 5 + 1); // singles, pairs, triples, quads, the lot
+        // The toppings are counted from the Solution namespace: one class each. Each is
+        // independently on or off, so the non-empty selections number 2^n - 1.
+        var toppings = Census.ConcreteSubtypes("dev.kaldiroglu.Decorator.Toast.Solution", typeof(Topping)).Count;
+        var combinations = (1 << toppings) - 1;
+        var items = Census.ConcreteSubtypes("dev.kaldiroglu.Decorator.Toast.Problem", typeof(IToast)).Count;
+
+        Assert.Equal(5, toppings);
+        Assert.Equal(31, combinations);
+
+        var printed = Printed.By("Decorator.Demo", "toast-problem-combinations");
+        Assert.Contains($"With {toppings} toppings, a class per combination is 2^{toppings} - 1 = {combinations} classes.",
+            printed);
+        Assert.Contains($"This namespace has {items},", printed);
+        Assert.Contains("self-check: prices as expected", printed);
     }
 
     [Fact(DisplayName = "five topping classes price every combination")]

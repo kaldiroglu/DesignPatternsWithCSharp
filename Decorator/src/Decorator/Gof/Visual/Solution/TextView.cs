@@ -2,7 +2,7 @@ namespace dev.kaldiroglu.Decorator.Gof.Visual.Solution;
 
 /// <summary>
 /// The <b>ConcreteComponent</b>: the object to which responsibilities can be attached
-/// (GoF p. 178).
+/// (GoF Participants, p. 177).
 /// <para>
 /// Compare it with Problem.TextView: this class knows nothing about borders or
 /// scrollbars, and — this is the point — it will never need to be changed when a new

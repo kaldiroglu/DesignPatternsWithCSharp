@@ -4,7 +4,7 @@
 
 For further enquiry please contact Akin Kaldiroglu at akin@kaldiroglu.dev
 
-53 xUnit tests in one project, `tests/Decorator.Tests`. All of them are **unit tests**: no
+82 xUnit tests in one project, `tests/Decorator.Tests`. All of them are **unit tests**: no
 network and no wall clock. One touches the filesystem — `InvoiceStreamTests` goes through
 `InvoiceStreamDemo`, which writes to two `Path.GetTempFileName()` paths and deletes both in
 a `finally`. The remote price feed is simulated in memory and time is a `ManualClock`, so
@@ -25,22 +25,24 @@ wrapped — so the only honest way to teach it is to measure what actually happe
 - **What the picture looks like.** The visual tests compare rendered character grids
   against the strings the Java port produces, character for character.
 
-Where a number appears in `README.md` or on a slide, a test asserts it. `2⁵ − 1 = 31` is
-checked two ways — as a shift and as the sum of the binomial coefficients — so the figure
-cannot drift into being a plausible-looking guess.
+Where a number appears in `README.md` or on a slide, a test asserts it. Counts are taken
+from the code, not restated: the five toppings behind `2⁵ − 1 = 31` are the concrete
+`Topping` classes, the five concerns behind 32 configurations and 325 classes are the
+boolean parameters of `FlaggedPriceFeed`, and the class counts the GoF runs print ("Six
+classes", "Four classes", "three times", "eleven more") are counted from their namespaces.
 
 ## Layout
 
 | File | Tests | What it holds |
 |---|---|---|
 | `Toast/ToastTests.cs` | 7 | The Ayvalık toast shop: welded prices against five topping classes, the same topping twice, and a multiplying decorator whose position changes the bill. |
-| `Middleware/SubclassChainTests.cs` | 3 | The combination class works; the supplier is the top of the hierarchy, so a `sealed` class cannot take its place; copy-paste and flags hold a field, so both work on it. |
-| `Middleware/ClassicDecoratorTests.cs` | 11 | Each decorator on its own, ordering, decoration over a `sealed` class, and GoF's third consequence. |
-| `Middleware/VariationsTests.cs` | 4 | Classic, fluent and functional assembly produce identical behavior and identical numbers. |
-| `Gof/Visual/DesignComparisonTests.cs` | 5 | Subclassing and decorating draw the same picture; the difference is what a third embellishment costs. |
+| `Middleware/SubclassChainTests.cs` | 5 | The combination class works; the supplier is the top of the hierarchy, so a `sealed` class cannot take its place; copy-paste and flags hold a field, so both work on it; the `flags` and `subclasses` runs print 32 and 325, counted from the five boolean parameters. |
+| `Middleware/ClassicDecoratorTests.cs` | 12 | Each decorator on its own, the cache's time limit at the boundary, ordering, decoration over a `sealed` class, and GoF consequence 3 (a decorator and its component aren't identical). |
+| `Middleware/VariationsTests.cs` | 5 | Classic, fluent and functional assembly produce identical behavior and identical numbers; the caching middleware's time limit at the boundary. |
+| `Gof/Visual/DesignComparisonTests.cs` | 6 | Subclassing and decorating draw the same picture; the difference is what a third embellishment costs, counted from the namespaces; the `gof-visual-problem` run's counts. |
 | `Gof/Visual/SkinAndGutsTests.cs` | 5 | A style is a separate hierarchy, so a fourth style leaves the decorator untouched. |
-| `Gof/Stream/StreamTests.cs` | 5 | Transformations against destinations, added instead of multiplied, and `Close` reaching all the way down. |
-| `Hw/FeeEngineTests.cs` | 4 | Subtraction versus multiplication, and why one of them makes position matter. |
+| `Gof/Stream/StreamTests.cs` | 8 | Transformations against destinations, added instead of multiplied, and `Close` reaching all the way down; the counts the `gof-stream-problem` and `gof-stream` runs print; `CompressingSocketStream` repeats the body of `CompressingFileStream`. |
+| `Hw/FeeEngineTests.cs` | 5 | Subtraction versus multiplication, and why one of them makes position matter; on a 0.05 basket, rounding at each step gives 0.06 and 0.05 for the two discount orders. |
 | `Hw/InvoicePipelineTests.cs` | 5 | Round-trips, ordering against compressibility, and a wrong chain refused rather than silently wrong. |
 | `Hw/PowerUpsTests.cs` | 6 | Stacking, expiry, revocation, and a decorator that forwards zero times. |
 | `Io/InvoiceStreamTests.cs` | 3 | One more decorator, a smaller file, and the same total read back. The plain file is 274 bytes. The gzipped file is 194 bytes, and the same bytes in one write at the smallest size are 186. |
@@ -49,15 +51,14 @@ cannot drift into being a plausible-looking guess.
 ## Two things worth knowing before changing them
 
 **Time is injected, never read.** Nothing calls `DateTime.Now`; the decorators that care
-about time take an `IClock`, and the tests hand them a `ManualClock`. It moves only when
-`SimulatedRemotePriceFeed` charges a call its latency — no test advances it by hand.
+about time take an `IClock`, and the tests hand them a `ManualClock`. It moves when
+`SimulatedRemotePriceFeed` charges a call its latency, and when a test advances it by hand.
 
-That leaves a gap worth knowing about rather than papering over: **expiry is not tested.**
-The cache TTL is 60 seconds and the rate-limit window is an hour, both far longer than the
-few simulated milliseconds a test elapses, so the cache never evicts and the window never
-resets. What is asserted is the hit (`forwards zero times`) and the refusal (`once the
-quota is spent`). A test for eviction would be one `_clock.Advance(...)` away, and the
-Java port does not have one either.
+**The cache's time limit is tested at the boundary.** The classic `CachingPriceFeed` and the
+functional `Caching` middleware each get a call one tick before the time limit (a hit, the
+supplier is not called again) and a call exactly at the limit (a miss). Changing `<` to `<=`
+in either comparison fails exactly one test. The rate-limit window is still not tested past
+its end.
 
 **Failures are scripted, not random.** `SimulatedRemotePriceFeed.FailNext(n)` queues
 outages that the next calls will hit, so "retrying forwards three times and then succeeds"
@@ -68,7 +69,7 @@ is a fact about the test rather than a hope about the network.
 ```bash
 cd "~/Development/NET/Design Patterns/Design Patterns with CSharp/Decorator"
 
-# all 73
+# all 82
 ~/.dotnet/dotnet test tests/Decorator.Tests
 
 # one file's worth
