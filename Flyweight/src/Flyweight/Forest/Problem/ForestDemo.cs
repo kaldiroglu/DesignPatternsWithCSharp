@@ -26,7 +26,7 @@ public static class ForestDemo
         }
 
         Console.WriteLine($"Trees planted        : {forest.Size()}");
-        Console.WriteLine("Distinct kinds       : 2");
+        Console.WriteLine($"Distinct kinds       : {forest.DistinctKinds()}");
         Console.WriteLine($"Textures loaded      : {TextureLoader.LoadCount()}");
         Console.WriteLine($"Texture bytes held   : {forest.TextureBytes().ToString("N0", CultureInfo.InvariantCulture)}");
         Console.WriteLine();

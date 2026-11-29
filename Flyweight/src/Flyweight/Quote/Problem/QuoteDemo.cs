@@ -33,8 +33,11 @@ public static class QuoteDemo
             distinctSymbolObjects.Add(quote.Symbol());
         }
 
+        // Counted by value: equal symbols are one instrument, however many objects carry them.
+        int instruments = feed.Quotes().Select(quote => quote.Symbol()).Distinct().Count();
+
         Console.WriteLine($"Quotes ingested                     : {Grouped(feed.Total())}");
-        Console.WriteLine("Instruments in the universe         : 4");
+        Console.WriteLine($"Instruments in the universe         : {instruments}");
         Console.WriteLine($"Distinct symbol objects retained    : {Grouped(distinctSymbolObjects.Count)}");
         Console.WriteLine($"Strings decoded off the wire        : {Grouped(Wire.DecodeCount())}");
         Console.WriteLine();

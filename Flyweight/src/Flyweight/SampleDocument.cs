@@ -1,7 +1,8 @@
 namespace dev.kaldiroglu.Flyweight;
 
 /// <summary>
-/// The small two-line document both demo entries use (GoF, p. 204). It is built out of shared
+/// The small two-line document both demo entries use. The two lines are written for this
+/// example; GoF's Sample Code has no such document. It is built out of shared
 /// <see cref="CharacterGlyph"/> flyweights, and it counts the characters typed so that a run
 /// can compare that count with the objects allocated.
 /// </summary>

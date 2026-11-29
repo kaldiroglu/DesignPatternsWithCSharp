@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Flyweight;
 
 /// <summary>
-/// UnsharedConcreteFlyweight (GoF, p. 198).
+/// UnsharedConcreteFlyweight (GoF Participants, p. 199).
 ///
 /// A <see cref="Row"/> groups child glyphs laid out left-to-right. Rows are NOT
 /// shared: each one owns its list of children. It still implements the

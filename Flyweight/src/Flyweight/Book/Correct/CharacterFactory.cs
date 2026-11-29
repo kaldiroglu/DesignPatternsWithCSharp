@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Flyweight.Book.Correct;
 
 /// <summary>
-/// FlyweightFactory (GoF, p. 198). The key identifies the intrinsic state completely: the
+/// FlyweightFactory (GoF Participants, p. 199). The key identifies the intrinsic state completely: the
 /// letter and its case together. A key without the case would hand back a lower-case 't' to
 /// a caller that asked for a capital.
 /// </summary>

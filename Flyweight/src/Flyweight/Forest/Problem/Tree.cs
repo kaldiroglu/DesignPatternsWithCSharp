@@ -28,6 +28,10 @@ public class Tree
         Console.WriteLine($"Drawing {_color} {_name} at ({_x},{_y}) with {_texture.Length} texture bytes");
     }
 
+    public string Name() => _name;
+
+    public string Color() => _color;
+
     /// <summary>Bytes retained by this one tree.</summary>
     public int TextureBytes() => _texture.Length;
 }

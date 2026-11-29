@@ -1,3 +1,4 @@
+using System.Reflection;
 using dev.kaldiroglu.Flyweight.Book.Correct;
 using Xunit;
 using WrongFactory = dev.kaldiroglu.Flyweight.Book.Wrong.BookFactory;
@@ -5,9 +6,9 @@ using WrongFactory = dev.kaldiroglu.Flyweight.Book.Wrong.BookFactory;
 namespace dev.kaldiroglu.Flyweight.Tests;
 
 /// <summary>
-/// Both versions of the book example. The first four tests pin the defects in
+/// Both versions of the book example. The first five tests pin the defects in
 /// <c>Book.Wrong</c>; the rest hold <c>Book.Correct</c> to what the solution promises, as a
-/// count.
+/// count, and check each of the five changes there.
 /// </summary>
 public class BookFlyweightTests
 {
@@ -57,6 +58,24 @@ public class BookFlyweightTests
         Assert.Equal(4, line.GetChars().Count);
     }
 
+    [Fact(DisplayName = "The first AddEndOfLine appends to a line that has just refused a character")]
+    public void OriginalEndOfLineWalksAroundTheCheck()
+    {
+        var factory = new WrongFactory();
+        var line = factory.CreateLine(3);
+
+        for (int i = 0; i < 4; i++)
+        {
+            line.Add(factory.CreateCharacter('x', false));
+        }
+
+        Assert.False(line.Add(factory.CreateCharacter('y', false)));
+
+        line.AddEndOfLine();
+
+        Assert.Equal(5, line.GetChars().Count);
+    }
+
     [Fact(DisplayName = "The corrected factory returns one object per distinct character")]
     public void SolutionSharesByIntrinsicState()
     {
@@ -94,6 +113,39 @@ public class BookFlyweightTests
         Assert.False(line.Add(factory.CreateCharacter('d', false)));
         Assert.Equal(3, line.Length());
         Assert.True(line.IsFull());
+    }
+
+    [Fact(DisplayName = "The corrected character holds only its letter and its case")]
+    public void SolutionCharacterHoldsNoExtrinsicState()
+    {
+        var fields = typeof(Character)
+            .GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+            .Select(field => field.Name)
+            .Order()
+            .ToList();
+
+        Assert.Equal(["_upperCase", "_value"], fields);
+    }
+
+    [Fact(DisplayName = "The corrected line has one way in, and it checks the capacity")]
+    public void SolutionLineHasNoPathAroundTheCheck()
+    {
+        var factory = new CharacterFactory();
+        Line line = factory.CreateLine(1);
+        line.Add(factory.CreateCharacter('a', false));
+
+        var characterTakers = typeof(Line).GetMethods()
+            .Where(method => method.GetParameters().Any(p => p.ParameterType == typeof(Character)))
+            .Select(method => method.Name)
+            .ToList();
+
+        Assert.Equal(["Add"], characterTakers);
+        if (line.GetChars() is ICollection<Character> handedOut && !handedOut.IsReadOnly)
+        {
+            handedOut.Add(factory.CreateCharacter('b', false));
+        }
+
+        Assert.Equal(1, line.Length());
     }
 
     [Fact(DisplayName = "A paragraph of 236 characters costs 29 objects")]

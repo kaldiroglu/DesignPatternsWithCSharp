@@ -1,10 +1,10 @@
 namespace dev.kaldiroglu.Flyweight;
 
 /// <summary>
-/// Flyweight (GoF, p. 198; sample code p. 200).
+/// Flyweight (GoF Participants, p. 198; Sample Code <c>Glyph</c>, p. 201).
 ///
-/// Declares the interface through which flyweights receive and act on
-/// <em>extrinsic</em> state. In the Lexi editor every visible element of a
+/// Declares the interface through which flyweights can receive and act on
+/// <em>extrinsic</em> state. In GoF's document editor every visible element of a
 /// document is a <see cref="Glyph"/>.
 ///
 /// GoF folds the Composite pattern into the same hierarchy: a Glyph also

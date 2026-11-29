@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Flyweight;
 
 /// <summary>
-/// FlyweightFactory (GoF, p. 203).
+/// FlyweightFactory (GoF Participants, p. 199; Sample Code <c>GlyphFactory</c>, pp. 204–205).
 ///
 /// Guarantees that <see cref="CharacterGlyph"/> flyweights are shared: a request
 /// for a letter already in the pool returns the existing instance instead of

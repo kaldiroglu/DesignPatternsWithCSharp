@@ -1,11 +1,11 @@
 namespace dev.kaldiroglu.Flyweight;
 
 /// <summary>
-/// Holds the EXTRINSIC state of the flyweights (GoF, p. 202).
+/// Holds the EXTRINSIC state of the flyweights (GoF Sample Code, pp. 201–202).
 ///
 /// In the book this maps each glyph's position to its font using a compact
-/// <em>BTree</em>. Here we use the simpler substitute the authors mention: a
-/// plain <c>index -&gt; Font</c> dictionary. The client keeps this object and
+/// <em>BTree</em> (p. 202). This example uses a plain <c>index -&gt; Font</c>
+/// dictionary instead, which is simpler to read; GoF do not suggest it. The client keeps this object and
 /// passes it into <see cref="Glyph.Draw"/>, so the shared
 /// <see cref="CharacterGlyph"/> flyweights never store a font themselves.
 /// </summary>

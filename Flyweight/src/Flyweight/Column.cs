@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Flyweight;
 
 /// <summary>
-/// UnsharedConcreteFlyweight (GoF, p. 198).
+/// UnsharedConcreteFlyweight (GoF Participants, p. 199).
 ///
 /// A <see cref="Column"/> stacks child glyphs (typically <see cref="Row"/>s)
 /// top-to-bottom. Like <see cref="Row"/> it owns its children and is therefore

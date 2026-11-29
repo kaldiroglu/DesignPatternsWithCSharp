@@ -115,6 +115,11 @@ public class FlyweightTests
         Assert.Equal(new Font("Times"), first.Font);
         Assert.Equal(new Font("Courier"), second.Font);
         Assert.Equal(63, window.Rendered.Count);
+
+        Glyph? iOnLineOne = built.Document.Child(0)!.Child(first.X);
+        Glyph? iOnLineTwo = built.Document.Child(1)!.Child(second.X);
+        Assert.Same(iOnLineOne, iOnLineTwo);
+        Assert.Equal('i', ((CharacterGlyph)iOnLineOne!).Charcode);
     }
 
     [Fact(DisplayName = "no field of the flyweight can hold a font")]

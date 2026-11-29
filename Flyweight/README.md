@@ -6,7 +6,7 @@
 **Created:** 2026-06-22
 **Source:** GoF, *Design Patterns*, Flyweight, **pp. 195–206**.
 
-C#/.NET implementation of GoF's Lexi document-editor example for the Flyweight pattern. See the [topic README](../README.md) for the full pattern explanation and the UML diagram.
+C#/.NET implementation of GoF's document-editor example for the Flyweight pattern (Motivation, pp. 195–197; Sample Code, pp. 201–205). The Flyweight chapter calls it a document editor; Lexi, the case study of chapter 2, leaves Flyweight "as an exercise for the reader" (p. 39). See the [topic README](../README.md) for the full pattern explanation and the UML diagram.
 
 ## Expected benefit
 
@@ -29,7 +29,7 @@ Every figure above is a count of loads, objects or array lengths, so it is the s
 ## Architecture
 
 - **Namespace:** `dev.kaldiroglu.Flyweight`, with `Forest`, `Book` and `Quote` sub-namespaces.
-- **net10.0**; `Font`/`RenderedGlyph` modelled as `record` types; nullable reference types enabled.
+- **net10.0**; `Font`/`RenderedGlyph` modeled as `record` types; nullable reference types enabled.
 - **Participants:** `Glyph` (Flyweight) · `CharacterGlyph` (ConcreteFlyweight) · `Row`, `Column` (UnsharedConcreteFlyweight) · `GlyphFactory` (FlyweightFactory) · `GlyphContext` (extrinsic-state holder) · `Program` (Client).
 - **Layout:** `src/Flyweight` (console app) and `tests/Flyweight.Tests` (xUnit), wired by `Flyweight.sln`.
 

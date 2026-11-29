@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Flyweight.Book.Correct;
 
 /// <summary>
-/// ConcreteFlyweight (GoF, p. 198). Holds the intrinsic state of a character and nothing
+/// ConcreteFlyweight (GoF Participants, p. 199). Holds the intrinsic state of a character and nothing
 /// else: the letter, and whether it is capitalized. The class is immutable, and the
 /// constructor is internal, so a client must go through <see cref="CharacterFactory"/>.
 /// Position is not here: <see cref="Line"/> holds it as an index.

@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Flyweight;
 
 /// <summary>
-/// ConcreteFlyweight (GoF, p. 201).
+/// ConcreteFlyweight (GoF Participants, p. 199; Sample Code <c>Character</c>, p. 201).
 ///
 /// GoF names this participant <c>Character</c>; we call it
 /// <c>CharacterGlyph</c> to avoid clashing with <see cref="System.Char"/>.

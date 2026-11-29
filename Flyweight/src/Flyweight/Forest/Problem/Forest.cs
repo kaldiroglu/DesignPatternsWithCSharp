@@ -20,6 +20,9 @@ public class Forest
 
     public int Size() => _trees.Count;
 
+    /// <summary>Kinds of tree planted: distinct name and color pairs, counted by value.</summary>
+    public int DistinctKinds() => _trees.Select(tree => (tree.Name(), tree.Color())).Distinct().Count();
+
     /// <summary>Total texture bytes held by the forest: the number the solution has to beat.</summary>
     public long TextureBytes() => _trees.Sum(tree => (long)tree.TextureBytes());
 }

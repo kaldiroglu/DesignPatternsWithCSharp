@@ -1,6 +1,7 @@
 using dev.kaldiroglu.Flyweight;
 
-// Client demo (GoF, p. 204).
+// Client demo. It sets fonts on a GlyphContext by range, as GoF's client code does with
+// SetFont in the Sample Code (pp. 203–204).
 //
 // With no argument, it assigns fonts per position range via a GlyphContext (extrinsic state),
 // renders the document, and reports how many character objects were saved by sharing. One
