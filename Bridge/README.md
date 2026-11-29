@@ -30,9 +30,9 @@ a preference stored in a database requires and what a base class can never give.
 |---|---|
 | `Bridge.Violation` | Why not inheritance. `ASubType` overrides a method that promised to print, and stores instead. Callers holding `AType` get silence and no exception. |
 | `Bridge.Basic` | The pattern with the domain removed. `Problem` needs six classes for four combinations; `Pattern` needs four. |
-| `Bridge.Notifications` | An order system. Three naive designs, then the bridge, then GoF's implementation issues 2 and 3 as working variations. |
+| `Bridge.Notifications` | An order system. Three naive designs, then the bridge, then GoF implementation issue 2 (creating the right Implementor object) and issue 3 (sharing implementors) as working variations. |
 | `Bridge.Shape` | Shapes over two window systems. MacOS draws an arc in one call; XWindows has no arc and builds it from sixteen lines. |
-| `Bridge.Gof` | GoF's own `Window`/`WindowImp` (Design Patterns, pp. 151–157), drawn onto a character grid so both designs can be compared on identical output. |
+| `Bridge.Gof` | GoF's own `Window`/`WindowImp` (Design Patterns, pp. 151–159), drawn onto a character grid so both designs can be compared on identical output. |
 | `Bridge.Files` | A client's document store: two departments with opposite retention rules, over Evernote, SharePoint and FileNet. |
 | `Bridge.Retrofit` | A regulation arrives over a system that already works. The required interface sits on top; the engine stays behind a reference and is never recompiled. |
 | `Bridge.Hw` | The three homework exercises: a statement run, a payment desk and a map switch. |

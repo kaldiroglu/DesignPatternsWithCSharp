@@ -12,8 +12,8 @@ namespace dev.kaldiroglu.Bridge.Notifications.Solution.Factory;
 /// class at run time.
 /// </para>
 /// <para>
-/// The channels are built once and shared, which is GoF's implementation issue 3 in its
-/// simplest form — see <c>Solution.Shared</c> for what that costs when a channel holds state.
+/// The channels are built once and shared, which is GoF implementation issue 3 (sharing
+/// implementors) in its simplest form — see <c>Solution.Shared</c> for what that costs when a channel holds state.
 /// </para>
 /// </summary>
 public sealed class PreferenceChannelFactory : IChannelFactory

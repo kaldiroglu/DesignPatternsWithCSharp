@@ -11,8 +11,8 @@ namespace dev.kaldiroglu.Bridge.Notifications.Solution.Classic;
 /// together.
 /// </para>
 /// <para>
-/// GoF, p. 153: "The Implementor interface provides only primitive operations, and Abstraction
-/// defines higher-level operations based on these primitives."
+/// GoF, p. 154: "Typically the Implementor interface provides only primitive operations, and
+/// Abstraction defines higher-level operations based on these primitives."
 /// </para>
 /// </summary>
 public interface INotificationChannel

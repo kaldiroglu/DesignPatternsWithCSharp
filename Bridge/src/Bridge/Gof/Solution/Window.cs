@@ -13,10 +13,11 @@ namespace dev.kaldiroglu.Bridge.Gof.Solution;
 /// without ever meeting.
 /// </para>
 /// <para>
-/// GoF implementation issue 1 asks who chooses the implementor, and this class answers "the
-/// caller": the reference arrives in the constructor. Note also that it is <c>private</c> here
-/// and reached through a <c>protected</c> property — refined abstractions draw through it, and
-/// nothing outside the hierarchy can reach past the window to the device.
+/// GoF implementation issue 2 (creating the right Implementor object) asks who chooses the
+/// implementor, and this class answers "the caller": the reference arrives in the constructor.
+/// Note also that it is <c>private</c> here and reached through a <c>protected</c> property —
+/// refined abstractions draw through it, and nothing outside the hierarchy can reach past the
+/// window to the device.
 /// </para>
 /// </summary>
 public class Window

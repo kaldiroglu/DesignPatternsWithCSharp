@@ -19,8 +19,10 @@ namespace dev.kaldiroglu.Bridge.Notifications.Problem;
 /// branch, and no compiler will notice the site that forgot.
 /// </para>
 /// <para>
-/// GoF put it plainly (p. 151): "it makes client code platform-dependent" and "makes it hard to
-/// extend the abstraction and its implementation independently".
+/// GoF name it as the second drawback of inheritance (p. 152): "It makes client code
+/// platform-dependent." And on p. 151: "Inheritance binds an implementation to the abstraction
+/// permanently, which makes it difficult to modify, extend, and reuse abstractions and
+/// implementations independently."
 /// </para>
 /// </summary>
 public sealed class EmailBoundUrgentNotification : EmailSender

@@ -3,7 +3,7 @@ namespace dev.kaldiroglu.Bridge.Hw.PaymentDesk;
 /// <summary>
 /// The Abstraction: a kind of payment, over whatever provider it was handed.
 /// <para>
-/// Four payment kinds and three providers are seven classes, not twelve. Nothing below this
+/// Three payment kinds and three providers are six classes, not nine. Nothing below this
 /// line mentions a bank, a wallet or a drawer.
 /// </para>
 /// </summary>

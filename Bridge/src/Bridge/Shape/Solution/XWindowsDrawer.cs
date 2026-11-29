@@ -3,7 +3,7 @@ namespace dev.kaldiroglu.Bridge.Shape.Solution;
 /// <summary>
 /// A ConcreteImplementor whose device has <i>no</i> arc call.
 /// <para>
-/// This is GoF's Presentation Manager detail (p. 157) in a second domain: the device cannot do
+/// This is GoF's Presentation Manager detail (p. 159) in a second domain: the device cannot do
 /// what it was asked, so it builds the result out of the primitives it does have — here,
 /// sixteen short line segments. The <see cref="Circle"/> that asked for the arc never finds
 /// out, and must not have to.

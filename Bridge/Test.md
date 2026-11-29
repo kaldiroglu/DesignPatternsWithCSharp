@@ -4,7 +4,7 @@
 
 For further enquiry please contact Akin Kaldiroglu at akin@kaldiroglu.dev
 
-96 xUnit tests in one project, `tests/Bridge.Tests`. All of them are **unit tests**: no
+113 xUnit tests in one project, `tests/Bridge.Tests`. All of them are **unit tests**: no
 process boundary, no filesystem, no network. The vendor SDKs the examples end at are
 simulated in memory, so what would be integration surface elsewhere is ordinary object
 state here — and a test can assert what was actually sent, drawn or kept.
@@ -55,13 +55,13 @@ at compile time, so the tests do not depend on the working directory.
 | `Violation/ViolationTests.cs` | 6 | The silent LSP breach, caught by capturing `Console.Out`. |
 | `Basic/BasicBridgeTests.cs` | 5 | m + n against m x n with the domain removed. |
 | `Shape/ShapeBridgeTests.cs` | 7 | One circle, two devices, 1 call against 16. No primitive names a shape. |
-| `Gof/WindowProblemTests.cs` | 5 | The platform as a base class, and the X drawing code written six times over. |
+| `Gof/WindowProblemTests.cs` | 5 | The platform as a base class, and the X drawing code written three times over. |
 | `Gof/WindowSolutionTests.cs` | 6 | The same pictures, a run-time swap, and a third platform written inside the test. |
 | `Gof/DesignComparisonTests.cs` | 3 | Both designs draw byte-identical output; nine types against six. |
-| `Notifications/ProblemTests.cs` | 9 | The three naive designs, and the forgotten SMS rule. |
+| `Notifications/ProblemTests.cs` | 10 | The three naive designs, and the forgotten SMS rule. |
 | `Notifications/ClassicBridgeTests.cs` | 11 | 3 x 3 combinations, the retry written once, the channel's limits asked for. |
 | `Notifications/DesignComparisonTests.cs` | 2 | All designs agree on the wire; a fourth channel is one class. |
-| `Notifications/VariationsTests.cs` | 7 | GoF implementation issues 2 and 3: a factory chooses, and one implementor is shared. |
+| `Notifications/VariationsTests.cs` | 7 | GoF implementation issue 2 (creating the right Implementor object) and issue 3 (sharing implementors): a factory chooses, and one implementor is shared. |
 | `Files/FileProblemTests.cs` | 9 | The retention breach nothing throws on. |
 | `Files/FileBridgeTests.cs` | 8 | One rule over three stores, and a live manager moved between them. |
 | `Retrofit/RetrofitTests.cs` | 6 | The legacy caller undisturbed, and the standard satisfied over it. |
@@ -89,7 +89,7 @@ count by one. The Java original has no equivalent trap.
 ```bash
 cd "~/Development/NET/Design Patterns/Design Patterns with CSharp/Bridge"
 
-# all 112
+# all 113
 ~/.dotnet/dotnet test tests/Bridge.Tests
 
 # one file's worth

@@ -15,7 +15,7 @@ public sealed class PMWindowImp : IWindowImp
 
     public void DeviceRect(Canvas canvas, int x, int y, int width, int height)
     {
-        // PM draws a rectangle as a polyline of four points — GoF, p. 157.
+        // PM draws a rectangle as a polyline of four points — GoF, p. 159.
         _journal.Add("GpiBeginPath()");
         _journal.Add("GpiPolyLine(4 points)");
         _journal.Add("GpiEndPath()");

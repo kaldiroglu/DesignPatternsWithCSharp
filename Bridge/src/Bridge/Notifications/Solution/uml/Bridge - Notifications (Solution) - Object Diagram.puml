@@ -26,7 +26,8 @@ end note
 
 note as N1
   Three notifications, two channels, and <b>one shared email object</b>
-  serving two of them (GoF implementation issue 3).
+  serving two of them (GoF implementation issue 3,
+  sharing implementors).
 
   `urgent.SetChannel(email)` moves the top one across at any moment —
   the notification it is does not change, only how it goes out.

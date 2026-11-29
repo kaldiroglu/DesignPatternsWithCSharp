@@ -82,7 +82,7 @@ note as N1
   A test counts the six classes that declare their
   own DrawRect, which is the duplication itself.
 
-  And GoF's second objection (p. 151): the client
+  And GoF's second objection (p. 152): the client
   writes `new XIconWindow(..)`, so
   <b>client code becomes platform-dependent</b> — the
   platform is chosen when the code is compiled,

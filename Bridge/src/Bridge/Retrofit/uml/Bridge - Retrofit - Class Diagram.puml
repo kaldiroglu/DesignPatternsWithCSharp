@@ -47,9 +47,10 @@ end note
 
 note bottom of IVendorClient
   <b>Four members, and no Submit.</b> A test asserts the
-  whole list. An implementor that grows to mirror its
-  abstraction is the failure GoF warn about on p. 154 —
-  the same interface written twice, for an indirection.
+  whole list. GoF p. 154 (Participants, Implementor):
+  "Typically the Implementor interface provides only
+  primitive operations, and Abstraction defines
+  higher-level operations based on these primitives."
 end note
 
 note bottom of LegacyEngine

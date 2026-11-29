@@ -58,8 +58,8 @@ note right of IShapeDrawer
   being independent — the only thing
   Bridge exists to buy.
 
-  GoF p. 154: "the Implementor interface
-  provides only primitive operations, and
+  GoF p. 154: "Typically the Implementor
+  interface provides only primitive operations, and
   Abstraction defines higher-level
   operations based on these primitives."
 end note
@@ -67,7 +67,7 @@ end note
 note bottom of XWindowsDrawer
   Has <b>no arc call</b>, so DrawArc builds one
   from 16 line segments — GoF's Presentation
-  Manager detail (p. 157).
+  Manager detail (p. 159).
   The same Circle: 1 call on MacOS, 16 here.
 end note
 

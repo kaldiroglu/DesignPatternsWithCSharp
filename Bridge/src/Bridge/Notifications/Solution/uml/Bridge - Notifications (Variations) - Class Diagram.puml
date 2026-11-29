@@ -3,7 +3,7 @@ skinparam classAttributeIconSize 0
 title Two variations — who chooses the implementor, and who owns it
 
 
-package "variation 1 - a factory chooses (GoF implementation issue 2)" {
+package "variation 1 - a factory chooses (GoF implementation issue 2, creating the right Implementor object)" {
   interface IChannelFactory {
     + ChannelFor(Recipient) : INotificationChannel
   }
@@ -30,7 +30,7 @@ package "variation 1 - a factory chooses (GoF implementation issue 2)" {
   end note
 }
 
-package "variation 2 - sharing one implementor (issue 3)" {
+package "variation 2 - sharing one implementor (GoF implementation issue 3, sharing implementors)" {
   class PooledChannel {
     - _delegate : INotificationChannel
     - _users : int
