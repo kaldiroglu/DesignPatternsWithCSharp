@@ -27,14 +27,14 @@ not an owner that hides its internals.
 ## Layout
 
 - `src/Facade.Gof`, `src/Facade.Notification`, `src/Facade.Logging` — runnable console apps.
-- `tests/Facade.*.Tests` — xUnit tests (31 total).
+- `tests/Facade.*.Tests` — xUnit tests (36 total).
 - `Facade.sln` — the umbrella solution, projects grouped by example (Gof / Notification / Logging).
 - Targets `net10.0` (matching the repo); `Facade.Logging` depends on `Microsoft.Extensions.Logging` (restored from NuGet).
 
 ## Run it with
 
 ```bash
-dotnet test                                   # all 31 tests (see Test.md)
+dotnet test                                   # all 36 tests (see Test.md)
 dotnet run --project src/Facade.Gof           # compiler demo
 dotnet run --project src/Facade.Notification  # notification before/after demo
 dotnet run --project src/Facade.Logging       # ILogger demo (Console + recording backend)

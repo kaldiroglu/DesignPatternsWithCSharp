@@ -1,7 +1,8 @@
 namespace dev.kaldiroglu.Facade.Gof;
 
 /// <summary>
-/// Subsystem class (GoF p. 185): generates code for a simple <b>stack machine</b>.
+/// Subsystem class (GoF, the compiler figure on p. 186, and Sample Code, p. 190):
+/// generates code for a simple <b>stack machine</b>.
 /// </summary>
 public class StackMachineCodeGenerator(BytecodeStream output) : CodeGenerator(output)
 {

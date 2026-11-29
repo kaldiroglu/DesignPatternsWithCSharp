@@ -4,19 +4,19 @@
 
 For further enquiry please contact Akin Kaldiroglu at akin@kaldiroglu.dev
 
-**Type:** Unit tests (xUnit), targeting `net10.0`. 31 tests across the three examples.
+**Type:** Unit tests (xUnit), targeting `net10.0`. 36 tests across the three examples.
 
 | Suite | Tests | Covers |
 |-------|:-----:|--------|
-| `Facade.Gof.Tests` | 7 | The `Compiler` facade, and the compiler subsystem used directly. |
-| `Facade.Notification.Tests` | 15 | `NotificationFacade` channel selection / rules, `Solution2` channel subsets, and channel services used directly. |
+| `Facade.Gof.Tests` | 9 | The `Compiler` facade, and the compiler subsystem used directly. |
+| `Facade.Notification.Tests` | 18 | `NotificationFacade` channel selection / rules, the order of the channels in the result, `Solution2` channel subsets, and channel services used directly. |
 | `Facade.Logging.Tests` | 9 | `ILogger` structured logging, level filtering, capture via a custom provider, and the four messages of `LoggingClient`. |
 
 Each project also has `SlideRunsTests`: each runner entry a slide names returns normally and prints the lines the slide quotes.
 
 ## Results
 
-All **31** tests pass: 7 + 15 + 9, one run per test project. The projects
+All **36** tests pass: 9 + 18 + 9, one run per test project. The projects
 target `net10.0` — build and test with the .NET 10 SDK:
 
 ```bash

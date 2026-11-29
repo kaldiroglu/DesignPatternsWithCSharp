@@ -32,7 +32,10 @@ public sealed class NotificationFacade
         _log = new NotificationLogger(config.LogFilePath);
     }
 
-    /// <summary>The single method every client calls. One line replaces ~20.</summary>
+    /// <summary>
+    /// The single method every client calls. One call replaces the notification block that
+    /// every client in the problem version carries.
+    /// </summary>
     public NotificationResult Notify(User user, string title, string body)
     {
         var result = new NotificationResult();

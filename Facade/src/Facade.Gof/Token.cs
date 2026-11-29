@@ -7,8 +7,9 @@ public enum TokenKind
 }
 
 /// <summary>
-/// Subsystem class (GoF p. 185): a lexical token. Part of the compiler subsystem
-/// that the <see cref="Compiler"/> facade hides from ordinary clients.
+/// Subsystem class (GoF, the compiler figure on p. 186, and Sample Code, p. 189): a
+/// lexical token. Part of the compiler subsystem that the <see cref="Compiler"/>
+/// facade hides from ordinary clients.
 /// </summary>
 public record Token(TokenKind Kind, string Text)
 {

@@ -1,6 +1,6 @@
 using dev.kaldiroglu.Facade.Gof;
 
-// Client (GoF p. 185): compiles source using ONLY the Compiler facade.
+// Client (GoF, Collaborations, p. 187): compiles source using ONLY the Compiler facade.
 const string source =
     """
     x = 3

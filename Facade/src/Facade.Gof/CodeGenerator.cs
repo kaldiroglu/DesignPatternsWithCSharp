@@ -1,7 +1,8 @@
 namespace dev.kaldiroglu.Facade.Gof;
 
 /// <summary>
-/// Subsystem class (GoF p. 185): abstract base for code generators. GoF lists
+/// Subsystem class (GoF, the compiler figure on p. 186, and Sample Code, p. 190):
+/// abstract base for code generators. GoF lists
 /// <c>StackMachineCodeGenerator</c> and <c>RISCCodeGenerator</c> as subclasses;
 /// both are provided here. Nodes call these <c>Emit*</c> operations while being
 /// traversed, and each generator targets a different machine.

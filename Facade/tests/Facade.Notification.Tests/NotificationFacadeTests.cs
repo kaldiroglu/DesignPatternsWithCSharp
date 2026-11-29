@@ -25,6 +25,16 @@ public class NotificationFacadeTests
             result.Results.Keys.OrderBy(x => x));
     }
 
+    [Fact(DisplayName = "The result lists the channels in the order the facade tries them")]
+    public void SolutionOneResultOrder()
+    {
+        NotificationResult result = NewFacade().Notify(Reachable(), "Title", "Body");
+
+        Assert.Equal("NotificationResult{email=True, sms=True, slack=True, push=True}",
+            result.ToString());
+        Assert.Equal(["email", "sms", "slack", "push"], result.Results.Keys);
+    }
+
     [Fact]
     public void ChannelsWithNoUserFieldAreSkipped()
     {
@@ -100,6 +110,16 @@ public class NotificationFacadeTests
         Assert.Equal(2, only.Results.Count);
         Assert.True(only.Results.ContainsKey("email"));
         Assert.True(only.Results.ContainsKey("slack"));
+    }
+
+    [Fact(DisplayName = "Solution 2 also lists the channels in the order the facade tries them")]
+    public void SolutionTwoResultOrder()
+    {
+        var result = NewChannelFacade().Notify(Reachable(), "t", "b");
+
+        Assert.Equal("NotificationResult{email=True, sms=True, slack=True, push=True}",
+            result.ToString());
+        Assert.Equal(["email", "sms", "slack", "push"], result.Results.Keys);
     }
 
     [Fact(DisplayName = "The convenience overload still means all channels")]

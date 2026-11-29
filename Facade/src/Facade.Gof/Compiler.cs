@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Facade.Gof;
 
 /// <summary>
-/// <b>Facade</b> participant (GoF p. 185).
+/// <b>Facade</b> participant (GoF, Participants, p. 187).
 /// </summary>
 /// <remarks>
 /// The compiler subsystem is made of many classes — <see cref="Scanner"/>,

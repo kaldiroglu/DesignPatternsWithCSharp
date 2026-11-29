@@ -1,9 +1,10 @@
 namespace dev.kaldiroglu.Facade.Gof;
 
 /// <summary>
-/// Subsystem class (GoF p. 185): generates code for a <b>RISC</b> (register)
-/// machine. Values live in registers; each result is placed in a freshly
-/// allocated register. This is the generator GoF's <c>Compiler::Compile</c> uses.
+/// Subsystem class (GoF, the compiler figure on p. 186, and Sample Code, p. 190):
+/// generates code for a <b>RISC</b> (register) machine. Values live in registers;
+/// each result is placed in a freshly allocated register. This is the generator
+/// GoF's <c>Compiler::Compile</c> uses (Sample Code, p. 191).
 /// </summary>
 public class RiscCodeGenerator(BytecodeStream output) : CodeGenerator(output)
 {

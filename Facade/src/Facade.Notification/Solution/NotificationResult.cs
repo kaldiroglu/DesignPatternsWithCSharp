@@ -3,7 +3,10 @@ namespace dev.kaldiroglu.Facade.Notification.Solution;
 /// <summary>Aggregated result of a <see cref="NotificationFacade.Notify"/> call — which channels succeeded or failed.</summary>
 public sealed class NotificationResult
 {
-    private readonly Dictionary<string, bool> _results = new();
+    // Insertion order is the order the facade tries the channels (email, sms, slack, push).
+    // A Dictionary does not promise to keep it; an OrderedDictionary does, so ToString
+    // always prints the same line.
+    private readonly OrderedDictionary<string, bool> _results = new();
 
     public void Record(string channel, bool success) => _results[channel] = success;
 

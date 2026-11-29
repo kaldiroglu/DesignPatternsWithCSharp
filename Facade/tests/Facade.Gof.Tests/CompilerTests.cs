@@ -45,6 +45,55 @@ public class CompilerTests
         }, output.Instructions);
     }
 
+    private const string Program =
+        """
+        x = 3
+        y = 4
+        z = x + y - 1
+        return z
+        """;
+
+    private static readonly string[] StackCode =
+    [
+        "PUSH 3", "STORE x", "PUSH 4", "STORE y",
+        "LOAD x", "LOAD y", "ADD", "PUSH 1", "SUB", "STORE z",
+        "LOAD z", "RETURN",
+    ];
+
+    private static readonly string[] RiscCode =
+    [
+        "LOADI R0, 3", "STORE x, R0", "LOADI R1, 4", "STORE y, R1",
+        "LOAD R2, x", "LOAD R3, y", "ADD R4, R2, R3", "LOADI R5, 1", "SUB R6, R4, R5",
+        "STORE z, R6", "LOAD R7, z", "RET R7",
+    ];
+
+    [Fact(DisplayName = "A client that needs more can still reach the subsystem directly")]
+    public void TheSubsystemStaysReachable()
+    {
+        // GoF consequence 3, p. 188: "It doesn't prevent applications from using subsystem
+        // classes if they need to."
+        var output = new BytecodeStream();
+        var scanner = new Scanner(Program);
+        var builder = new ProgramNodeBuilder();
+        new Parser().Parse(scanner, builder);
+        builder.GetRootNode().Traverse(new RiscCodeGenerator(output));
+
+        Assert.Equal(RiscCode, output.Instructions);
+    }
+
+    [Fact(DisplayName = "And the facade itself offers the same choice, one level up")]
+    public void TheFacadeExposesTheChoiceItself()
+    {
+        var stack = new BytecodeStream();
+        var risc = new BytecodeStream();
+
+        _compiler.Compile(Program, new StackMachineCodeGenerator(stack));
+        _compiler.Compile(Program, new RiscCodeGenerator(risc));
+
+        Assert.Equal(StackCode, stack.Instructions);
+        Assert.Equal(RiscCode, risc.Instructions);
+    }
+
     [Fact]
     public void CompilesToRiscTarget()
     {
