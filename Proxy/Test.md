@@ -16,6 +16,7 @@
 | `DrawLoadsImageExactlyOnce` | The first `Draw` loads the real image; a second `Draw` does not reload (`LoadCount == 1`). |
 | `LayoutNeverLoadsImages` | Laying out a whole document reads only extents — no image is loaded. |
 | `ProxyIsSubstitutableForRealImage` | Real image and proxy are interchangeable through `IGraphic`. |
+| `DrawnExtentEqualsLaidOutExtent` | Each image in the `gof` document is drawn at the extent the page was laid out with: the real `Image` reads the same extent from its file. |
 | `TwentyFiguresDemoPrintsTheFigures` | The `gof-twenty-figures` entry prints 20 figures, a height of 5940, and 0 images read. |
 
 ### `NetworkProxyTests` — the protection proxy controls access
@@ -43,6 +44,8 @@ The tests assert the same figures in every stage: two calls, one passed on, one 
 | `CreatedOnce` | The secretary creates the PM on the first `GetPM`, and only once. |
 | `TheFirstCitizenCreatesThePM` | The first `Citizen` creates the PM, before any call. |
 | `AnsweredWithoutForwarding` | `FindJob` never reaches the real PM. |
+| `StageThreeRefusesAJob` | Pm3: a request that names only a job is refused, and the PM hears nothing. |
+| `StageThreeRefusesACousin` | Pm3: a request that names only a cousin is refused, and the PM hears nothing. |
 | `NullSubjectIsRejected` | A `ProxyPM` needs a subject. |
 | `ScreeningDemoPrintsTheFigures` | The `pm3-screening` entry prints the three counters and does not claim a virtual proxy. |
 | `SecretaryDemoPrintsTheFlag` | The `pm3-secretary` entry prints `False`, then `True`. |
@@ -52,6 +55,8 @@ The tests assert the same figures in every stage: two calls, one passed on, one 
 | Test | What it proves |
 |------|----------------|
 | `CreatedOnTheFirstForwardedCall` | A refused call and `FindJob` do not create the Prime Minister; the first forwarded call does. |
+| `StageFourRefusesAJob` | A request that names only a job is refused, and the Prime Minister is not created. |
+| `StageFourRefusesACousin` | A request that names only a cousin is refused, and the Prime Minister is not created. |
 | `TheClientKnowsOnlyTheInterface` | `Citizen` has one constructor, and it takes `IPM`. |
 | `TheRealSubjectIsNotPublic` | `RealPM` is `internal`. |
 | `StageThreeLimits` | In Pm3, `Citizen` takes a `PMSecretary` and `RealPM` is public. |

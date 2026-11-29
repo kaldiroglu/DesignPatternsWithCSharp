@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Proxy.Gof;
 
 /// <summary>
-/// Proxy role of the Proxy pattern (GoF, p. 207) — a <i>virtual proxy</i>.
+/// Proxy role of the Proxy pattern (GoF, Participants, p. 209) — a <i>virtual proxy</i>.
 /// <para>
 /// A lightweight stand-in for an <see cref="Image"/>. It keeps the file name and
 /// a cached <see cref="Extent"/> so the document editor can lay out the page

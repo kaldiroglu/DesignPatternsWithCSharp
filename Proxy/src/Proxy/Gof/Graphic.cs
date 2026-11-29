@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Proxy.Gof;
 
 /// <summary>
-/// Subject role of the Proxy pattern (GoF, <i>Design Patterns</i>, p. 207).
+/// Subject role of the Proxy pattern (GoF, <i>Design Patterns</i>, Participants, p. 210).
 /// <para>
 /// A graphical element that can appear in a document. Both the real
 /// <see cref="Image"/> and its stand-in <see cref="ImageProxy"/> implement this

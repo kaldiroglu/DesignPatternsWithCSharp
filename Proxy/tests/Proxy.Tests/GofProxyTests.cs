@@ -57,12 +57,34 @@ public class GofProxyTests
     [Fact(DisplayName = "The proxy is substitutable for the real image through IGraphic")]
     public void ProxyIsSubstitutableForRealImage()
     {
-        IGraphic real = new Image("real.png");
-        IGraphic proxy = new ImageProxy("proxy.png", new Extent(800, 600));
+        IGraphic real = new Image("diagram.png");
+        IGraphic proxy = new ImageProxy("diagram.png", new Extent(800, 600));
 
         // Both satisfy the Subject contract; the client uses them the same way.
         Assert.Equal(new Extent(800, 600), real.GetExtent());
         Assert.Equal(new Extent(800, 600), proxy.GetExtent());
+    }
+
+    [Fact(DisplayName = "Every image is drawn at the size the page was laid out with")]
+    public void DrawnExtentEqualsLaidOutExtent()
+    {
+        // The files and stored extents GofDemo puts in its document.
+        var document = new Dictionary<string, Extent>
+        {
+            ["diagram.png"] = new Extent(800, 600),
+            ["photo.png"] = new Extent(1024, 768),
+        };
+
+        foreach (var (fileName, stored) in document)
+        {
+            var proxy = new ImageProxy(fileName, stored);
+            Extent laidOut = proxy.GetExtent();
+
+            proxy.Draw(new Point(0, 0));
+
+            Assert.Equal(laidOut, new Image(fileName).GetExtent());
+            Assert.Equal(laidOut, proxy.GetExtent());
+        }
     }
 
     [Fact]

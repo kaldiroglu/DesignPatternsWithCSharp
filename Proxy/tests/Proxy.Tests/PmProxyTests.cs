@@ -14,6 +14,9 @@ public class PmProxyTests
 {
     private const string Real = "the bridge on the coast road is closed";
     private const string Favor = "my cousin needs a job at the ministry";
+    // Favor names both a job and a cousin, so each rule is tested once on its own.
+    private const string JobOnly = "please find my son a job";
+    private const string CousinOnly = "my cousin wants to meet you";
 
     [Fact(DisplayName = "Stage 1: the PM screens her own calls and hears every one of them")]
     public void StageOne()
@@ -106,6 +109,30 @@ public class PmProxyTests
 
         Assert.Equal(0, real.ProblemsHeard);
         Assert.Equal(0, proxy.CallsPassedOn);
+    }
+
+    [Fact(DisplayName = "Pm3: a request about a job alone is refused")]
+    public void StageThreeRefusesAJob()
+    {
+        var real = new Pm3.RealPM();
+        var proxy = new Pm3.ProxyPM(real);
+
+        proxy.Listen(JobOnly);
+
+        Assert.Equal(1, proxy.CallsRefused);
+        Assert.Equal(0, real.ProblemsHeard);
+    }
+
+    [Fact(DisplayName = "Pm3: a request about a cousin alone is refused")]
+    public void StageThreeRefusesACousin()
+    {
+        var real = new Pm3.RealPM();
+        var proxy = new Pm3.ProxyPM(real);
+
+        proxy.Listen(CousinOnly);
+
+        Assert.Equal(1, proxy.CallsRefused);
+        Assert.Equal(0, real.ProblemsHeard);
     }
 
     [Fact(DisplayName = "A proxy must stand in front of something")]

@@ -23,6 +23,28 @@ public class Pm4ProxyTests
         Assert.Equal(1, proxy.CallsRefused);
     }
 
+    [Fact(DisplayName = "Pm4: a request about a job alone is refused, and the PM is not created")]
+    public void StageFourRefusesAJob()
+    {
+        var proxy = new ProxyPM();
+
+        proxy.Listen("please find my son a job");
+
+        Assert.Equal(1, proxy.CallsRefused);
+        Assert.False(proxy.RealPMCreated);
+    }
+
+    [Fact(DisplayName = "Pm4: a request about a cousin alone is refused, and the PM is not created")]
+    public void StageFourRefusesACousin()
+    {
+        var proxy = new ProxyPM();
+
+        proxy.Listen("my cousin wants to meet you");
+
+        Assert.Equal(1, proxy.CallsRefused);
+        Assert.False(proxy.RealPMCreated);
+    }
+
     [Fact]
     public void TheClientKnowsOnlyTheInterface()
     {

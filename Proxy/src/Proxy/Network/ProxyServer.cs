@@ -1,7 +1,8 @@
 namespace dev.kaldiroglu.Proxy.Network;
 
 /// <summary>
-/// The Proxy: a <i>protection proxy</i> (GoF, p. 208), which is to say a firewall.
+/// The Proxy: a <i>protection proxy</i> (GoF, Applicability, pp. 208–209), which is to say a
+/// firewall.
 /// It implements <see cref="INetwork"/> and holds an <see cref="INetwork"/>, so it can stand
 /// in for the real gateway. Every request is logged, then checked, and only then forwarded.
 /// A refused request never reaches the gateway at all.

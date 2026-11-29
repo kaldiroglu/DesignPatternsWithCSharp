@@ -1,9 +1,9 @@
 namespace dev.kaldiroglu.Proxy.Pm.Pm3;
 
 /// <summary>
-/// The Proxy, a protection proxy: it controls access to the real subject. It implements
-/// <see cref="IPM"/>, so it can be substituted, and it holds an <see cref="IPM"/>, so it can
-/// forward. It answers <see cref="FindJob"/> by itself: a proxy may satisfy a request without
+/// The Proxy, a protection proxy (GoF, Applicability, pp. 208–209): it controls access to the
+/// real subject. It implements <see cref="IPM"/>, so it can be substituted, and it holds an
+/// <see cref="IPM"/>, so it can forward. It answers <see cref="FindJob"/> by itself: a proxy may satisfy a request without
 /// touching the real subject.
 /// </summary>
 public class ProxyPM : IPM

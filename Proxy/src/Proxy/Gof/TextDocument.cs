@@ -1,8 +1,8 @@
 namespace dev.kaldiroglu.Proxy.Gof;
 
 /// <summary>
-/// Client role of the Proxy pattern (GoF, p. 207) — a small stand-in for the
-/// book's document editor.
+/// Client of the Proxy pattern — a small stand-in for the document editor in GoF's
+/// Motivation (p. 207). GoF's Sample Code names the class <c>TextDocument</c> (p. 215).
 /// <para>
 /// A document is a sequence of <see cref="IGraphic"/>s. Laying out the page only
 /// needs each graphic's <see cref="Extent"/>; drawing the page is what finally
