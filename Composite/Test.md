@@ -23,7 +23,7 @@ deterministic and runs in milliseconds.
 | `Bom/DesignComparisonTests` | Both designs give identical answers; 85 child entries against 13 |
 | `Drawing/CanvasTests` | Shape counts roll up; a canvas holds a canvas; a leaf has no `AddGraphic` to call |
 | `FileSystem/DirectoryTests` | A directory cannot hold itself or an ancestor; `Add` takes the child from its old parent; the disk report prints 167,816 and 45,000 |
-| `Hw/OrgChartTests` | The roll-up includes the manager; a shared report is silently counted twice; cycles refused |
+| `Hw/OrgChartTests` | The roll-up includes the manager; a shared report is silently counted twice; cycles refused; the demo prints the three lines of the sharing trap |
 | `Hw/SurveyFormTests` | Validation concatenates rather than sums; `Add` on a `Question` compiles and throws |
 | `SlideRunsTests` | Each runner entry a slide names: it returns normally and prints the lines the slide quotes |
 | `Hw/ExpressionTests` | The tree evaluates by recursion; a number substitutes for a sub-expression; divide-by-zero refuses |
@@ -31,11 +31,11 @@ deterministic and runs in milliseconds.
 ## Results
 
 ```
-Passed!  - Failed: 0, Passed: 84, Skipped: 0, Total: 84 - Composite.Tests.dll (net10.0)
+Passed!  - Failed: 0, Passed: 86, Skipped: 0, Total: 86 - Composite.Tests.dll (net10.0)
 ```
 
-The 49 GoF and bill-of-materials tests are the same assertions, with the same expected
-values, as the Java suite. The remaining 18 cover the areas Java tests by demo only.
+51 of the 86 tests cover the GoF examples and the bill of materials. The other 35 cover the
+drawing, the file system, the three homework examples, and the runner entries the slides name.
 
 ## Run it with
 

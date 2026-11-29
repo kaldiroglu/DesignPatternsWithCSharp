@@ -10,9 +10,10 @@ namespace dev.kaldiroglu.Composite.Hw.SurveyForm;
 /// composite has to concatenate what its children return instead of adding it up.
 /// </para>
 /// <para>
-/// This namespace takes the <b>transparent</b> side of GoF's implementation issue 4 —
-/// <see cref="Add"/> is declared here, on the Component, so every element looks alike and a
-/// client never asks what it is holding. The price is on the next line down.
+/// This namespace takes the <b>transparent</b> side of GoF's implementation issue 4
+/// (declaring the child management operations, p. 167) — <see cref="Add"/> is declared
+/// here, on the Component, so every element looks alike and a client never asks what it is
+/// holding. The price is on the next line down.
 /// </para>
 /// </remarks>
 public interface IFormElement

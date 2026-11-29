@@ -10,8 +10,8 @@ namespace dev.kaldiroglu.Composite.Bom.Solution;
 /// Putting the quantity on the <em>edge</em> rather than the node is what lets a
 /// single <see cref="Assembly"/> instance be shared by several parents — a
 /// bicycle needs two identical wheels, not two wheel objects. GoF discusses this
-/// under "Sharing components" (p. 167), and points at Flyweight (p. 195) as the
-/// pattern for pushing it further.
+/// under implementation issue 2, "Sharing components" (pp. 166–167), and points at
+/// Flyweight (p. 195) as the pattern for pushing it further.
 /// </remarks>
 public sealed record BomLine
 {

@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Composite.Gof.Equipment;
 
 /// <summary>
-/// Client of the equipment Composite — the assembly code of GoF p. 173.
+/// Client of the equipment Composite — the assembly code of GoF p. 172.
 /// </summary>
 /// <remarks>
 /// The book's client is reproduced almost line for line:

@@ -20,7 +20,7 @@ namespace dev.kaldiroglu.Composite.Bom.Solution;
 /// </para>
 /// <para>
 /// That is GoF's third consequence (p. 166): <em>"Newly defined Composite or Leaf
-/// subclasses work automatically with existing structures and existing client
+/// subclasses work automatically with existing structures and client
 /// code."</em> Compare <c>Problem.Service</c>, where the same requirement forces a
 /// third collection on the assembly and a new branch in every client.
 /// </para>

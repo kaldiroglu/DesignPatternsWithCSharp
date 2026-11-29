@@ -14,7 +14,8 @@ public class SlideRunsTests
 {
     [Theory]
     [InlineData("bom-problem-right-answers", "Bicycle cost:   $396.00", "Bicycle weight: 5950 g", "Bicycle parts:  80")]
-    [InlineData("bom-problem-wheel-drift", "Are the two wheels the same object? false", "Wheel 1 now costs $86.60, wheel 2 still costs $85.00")]
+    [InlineData("bom-problem-list-entries", "Child-list entries walked per query: 85", "(the Composite version walks 13)")]
+    [InlineData("bom-problem-wheel-drift", "Are the two wheels the same object? false", "Wheel 1 now costs $86.60, wheel 2 still costs $85.00", "the bicycle now costs $397.60 instead of the $399.20 it should.")]
     [InlineData("gof-equipment", "The net price of the chassis is $440.00", "The net price of the cabinet is $530.00")]
     [InlineData("graphic-shape-count", "shapes on the display: 5", "shapes in the logo   : 2", "a single circle      : 1")]
     [InlineData("graphic-safety", "Drawing canvas: Logo\n", "\n5\n")]

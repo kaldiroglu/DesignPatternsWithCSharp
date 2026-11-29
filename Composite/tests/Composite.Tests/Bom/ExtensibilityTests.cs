@@ -7,7 +7,7 @@ namespace dev.kaldiroglu.Composite.Tests.Bom;
 /// <summary>
 /// GoF's third consequence (p. 166), as a runnable claim: <em>"Newly defined
 /// Composite or Leaf subclasses work automatically with existing structures and
-/// existing client code."</em>
+/// client code."</em>
 /// </summary>
 /// <remarks>
 /// <para>

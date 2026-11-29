@@ -21,8 +21,9 @@ public class Directory : StorageElement, IStorageContainer
     /// </summary>
     /// <remarks>
     /// <para>
-    /// GoF's implementation issue 7: "the Composite class can cache traversal or search
-    /// information about its children". Without it, <c>Size()</c> walks the whole subtree on
+    /// GoF's implementation issue 7 (caching to improve performance, p. 169): "the
+    /// Composite class can cache traversal or search information about its children".
+    /// Without it, <c>Size()</c> walks the whole subtree on
     /// every call, and a report asking four questions walks it four times.
     /// </para>
     /// <para>

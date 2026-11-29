@@ -4,7 +4,7 @@ namespace dev.kaldiroglu.Composite.FileSystem;
 
 /// <summary>
 /// Child management, kept off <see cref="IStorage"/> on purpose — GoF implementation issue 4
-/// (Declaring the child management operations, p. 168).
+/// (declaring the child management operations, p. 167).
 /// </summary>
 /// <remarks>
 /// Declaring <c>Add</c> here rather than on the Component means a <see cref="File"/> cannot be

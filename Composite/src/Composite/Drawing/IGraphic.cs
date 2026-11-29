@@ -6,7 +6,8 @@ namespace dev.kaldiroglu.Composite.Drawing;
 /// <remarks>
 /// <para>
 /// Child management is deliberately <em>not</em> here — see <see cref="ICompositeGraphic"/>.
-/// That is GoF's implementation issue 4, and this namespace takes the <b>safe</b> side of it:
+/// That is GoF's implementation issue 4 (declaring the child management operations), and
+/// this namespace takes the <b>safe</b> side of it:
 /// you cannot call <c>AddGraphic</c> on something that has no children, because the compiler
 /// will not let you name the method.
 /// </para>

@@ -11,8 +11,8 @@ namespace dev.kaldiroglu.Composite.FileSystem.Iterator;
 /// tree without the caller writing the recursion.
 /// </para>
 /// <para>
-/// GoF mention exactly this under Composite's implementation notes: enumerating children is a
-/// job for an Iterator, and traversal is where the two patterns meet.
+/// GoF name this in Composite's Related Patterns section (p. 173): "Iterator (257) can be
+/// used to traverse composites." Traversal is where the two patterns meet.
 /// </para>
 /// </remarks>
 public class DirectoryIterator : IStorageIterator

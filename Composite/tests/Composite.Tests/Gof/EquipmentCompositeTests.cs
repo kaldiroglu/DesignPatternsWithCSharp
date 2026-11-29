@@ -4,7 +4,7 @@ using Xunit;
 namespace dev.kaldiroglu.Composite.Tests.Gof;
 
 /// <summary>
-/// Unit tests for the equipment example of GoF pp. 170–173.
+/// Unit tests for the equipment example of GoF pp. 170–172.
 /// </summary>
 /// <remarks>
 /// The fixture is the book's own assembly: a cabinet holding a chassis, which

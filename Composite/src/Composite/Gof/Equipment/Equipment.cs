@@ -20,7 +20,7 @@ namespace dev.kaldiroglu.Composite.Gof.Equipment;
 /// <see cref="Remove"/>, and <c>CreateIterator</c> — expressed in C# by
 /// implementing <see cref="IEnumerable{T}"/>, which is the language's own
 /// Iterator pattern (GoF, p. 257; Iterator is the pattern GoF names for
-/// traversing composites).
+/// traversing composites, in Related Patterns on p. 173).
 /// </para>
 /// </remarks>
 public abstract class Equipment(string name) : IEnumerable<Equipment>
@@ -37,7 +37,8 @@ public abstract class Equipment(string name) : IEnumerable<Equipment>
     /// <summary>The price actually charged, after the applicable discount.</summary>
     public abstract Currency DiscountPrice();
 
-    // --- Child management, declared in the Component (GoF, p. 168) -----------
+    // --- Child management, declared in the Component: GoF implementation issue 4
+    //     (declaring the child management operations, p. 167) ---------------
 
     /// <summary>Adds a piece of equipment to this assembly.</summary>
     /// <exception cref="NotSupportedException">

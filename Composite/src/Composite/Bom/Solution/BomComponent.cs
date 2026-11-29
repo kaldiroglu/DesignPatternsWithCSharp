@@ -22,7 +22,8 @@ namespace dev.kaldiroglu.Composite.Bom.Solution;
 /// a shipping calculator therefore never branches on "part or assembly?".
 /// </para>
 /// <para>
-/// <b>On the safety/transparency trade-off (GoF, p. 168):</b> unlike the book's
+/// <b>On the safety/transparency trade-off (GoF implementation issue 4, declaring the
+/// child management operations, p. 167):</b> unlike the book's
 /// own examples, this one declares <c>Add</c> on <see cref="Assembly"/> only,
 /// <em>not</em> here. A bill of materials is edited by a small amount of
 /// engineering-change code that legitimately knows it is holding an assembly,

@@ -11,7 +11,8 @@ namespace dev.kaldiroglu.Composite.Gof.Graphics;
 /// code can treat a single line and a whole drawing in exactly the same way.
 /// </para>
 /// <para>
-/// <b>Design decision (GoF, "Declaring the child management operations", p. 168):</b>
+/// <b>Design decision (GoF implementation issue 4, "Declaring the child management
+/// operations", p. 167):</b>
 /// the child operations are declared here, in the Component, rather than only in
 /// <see cref="Picture"/>. That favors <em>transparency</em> — clients never need
 /// to know whether they hold a leaf or a composite — at the cost of
@@ -62,8 +63,9 @@ public abstract class Graphic
     /// Whether this graphic can contain children.
     /// </summary>
     /// <remarks>
-    /// GoF ("Maximizing the Component interface", p. 167) notes that a client
-    /// sometimes genuinely needs to know. Offering this query is cheaper and
+    /// GoF implementation issue 4 (declaring the child management operations)
+    /// offers <c>GetComposite</c> for this on p. 168: a client sometimes needs to
+    /// know. Offering this query is cheaper and
     /// safer than letting clients test the concrete type.
     /// </remarks>
     public virtual bool IsComposite => false;

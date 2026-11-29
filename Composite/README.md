@@ -13,7 +13,7 @@ structures, same figures, same console output.
 | Namespace | Example |
 |-----------|---------|
 | `Gof.Graphics` | GoF's Motivation (p. 163) — a graphics editor: `Graphic`, `Line`, `Rectangle`, `Text`, `Picture` |
-| `Gof.Equipment` | GoF's Sample Code (pp. 170–173) — cabinets, chassis, buses and cards, with price and power roll-ups |
+| `Gof.Equipment` | GoF's Sample Code (pp. 170–172) — cabinets, chassis, buses and cards, with price and power roll-ups |
 | `Bom.Domain` | `Money` and `Catalog` — the figures both bill-of-materials designs are built from |
 | `Bom.Problem` | The same bill of materials **without** the pattern: no shared type, two child collections, the recursion copied into every client |
 | `Bom.Solution` | The same problem **with** the pattern: `BomComponent`, `Part`, `Service`, `Assembly`, and `BomLine` carrying the quantity |
@@ -34,7 +34,7 @@ Two spellings follow C# convention rather than Java's: interfaces are `IStorage`
 `IGraphic`, `IEmployee`, `IFormElement`, `IExpression`, and Java getters become properties
 where they are plain reads.
 
-## Both sides of GoF's issue 4, on purpose
+## Both sides of GoF's implementation issue 4 (declaring the child management operations), on purpose
 
 Where child management lives is the decision students most often get wrong, so the examples
 take both sides and say which:

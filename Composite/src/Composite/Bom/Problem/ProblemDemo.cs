@@ -35,10 +35,11 @@ public static class ProblemDemo
     public static void ListEntries()
     {
         var bicycle = NaiveProductCatalog.CityBicycle().Bicycle;
+        var compositeBicycle = Solution.ProductCatalog.CityBicycle().Bicycle;
 
         Console.WriteLine("=== ...and pays for every duplicated list entry ===");
         Console.WriteLine($"Child-list entries walked per query: {CountEntries(bicycle)}");
-        Console.WriteLine("(the Composite version walks 13)");
+        Console.WriteLine($"(the Composite version walks {CountLines(compositeBicycle)})");
     }
 
     public static void WheelDrift()
@@ -60,7 +61,18 @@ public static class ProblemDemo
                           + $"wheel 2 still costs {NaiveCosting.TotalCost(catalog.Wheel2)}");
         Console.WriteLine("The two wheels have silently drifted apart, and the bicycle now "
                           + $"costs {NaiveCosting.TotalCost(bicycle)} "
-                          + "instead of the $399.20 it should.");
+                          + $"instead of the {CostWithBothWheelsChanged()} it should.");
+    }
+
+    /// <summary>
+    /// The same bicycle with the change made to both wheels: what the bicycle should cost.
+    /// </summary>
+    private static Money CostWithBothWheelsChanged()
+    {
+        var correct = NaiveProductCatalog.CityBicycle();
+        correct.Wheel1.AddPart(new Part(Catalog.Spoke), 4);
+        correct.Wheel2.AddPart(new Part(Catalog.Spoke), 4);
+        return NaiveCosting.TotalCost(correct.Bicycle);
     }
 
     public static void NewItem()
@@ -90,5 +102,17 @@ public static class ProblemDemo
         }
 
         return entries;
+    }
+
+    /// <summary>Counts the lines a full traversal of the Composite version walks.</summary>
+    private static int CountLines(Solution.BomComponent component)
+    {
+        var lines = component.Lines.Count;
+        foreach (var line in component.Lines)
+        {
+            lines += CountLines(line.Component);
+        }
+
+        return lines;
     }
 }

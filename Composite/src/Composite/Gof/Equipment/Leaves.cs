@@ -1,7 +1,7 @@
 namespace dev.kaldiroglu.Composite.Gof.Equipment;
 
 /// <summary>
-/// Leaf role of the Composite pattern (GoF, p. 172) — a simple piece of
+/// Leaf role of the Composite pattern (GoF, p. 171) — a simple piece of
 /// equipment.
 /// </summary>
 /// <remarks>

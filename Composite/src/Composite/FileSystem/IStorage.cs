@@ -19,7 +19,13 @@ namespace dev.kaldiroglu.Composite.FileSystem;
 /// </para>
 /// <para>
 /// Child management lives on <see cref="IStorageContainer"/>, not here — the <b>safe</b> side
-/// of GoF's implementation issue 4 (Declaring the child management operations, p. 168).
+/// of GoF's implementation issue 4 (declaring the child management operations, p. 167).
+/// </para>
+/// <para>
+/// A <see cref="Directory"/> accepts any <c>IStorage</c>, so the types cannot restrict what a
+/// directory holds. GoF list this among the pattern's liabilities (p. 166): Composite "can
+/// make your design overly general", and "you can't rely on the type system to enforce those
+/// constraints for you."
 /// </para>
 /// </remarks>
 public interface IStorage

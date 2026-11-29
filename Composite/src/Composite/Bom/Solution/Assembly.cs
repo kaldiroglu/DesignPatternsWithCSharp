@@ -16,18 +16,18 @@ namespace dev.kaldiroglu.Composite.Bom.Solution;
 /// the product structure goes.
 /// </para>
 /// <para>
-/// Three implementation issues from GoF's "Implementation" section (pp. 167–170)
+/// Three implementation issues from GoF's "Implementation" section (pp. 166–170)
 /// show up here, and all three are driven by the same requirement — that the same
 /// sub-assembly may be used in more than one place:
 /// </para>
 /// <list type="number">
-///   <item><b>Sharing components (p. 167).</b> Quantity lives on the
+///   <item><b>Sharing components (issue 2, p. 166).</b> Quantity lives on the
 ///     <see cref="BomLine"/>, so one <c>Assembly</c> instance serves every parent
 ///     that needs it. Two wheels on a bicycle are one object referenced twice.</item>
-///   <item><b>Caching to improve performance (p. 169).</b> Roll-ups are memoized,
+///   <item><b>Caching to improve performance (issue 7, p. 169).</b> Roll-ups are memoized,
 ///     because a costing screen asks for the same total repeatedly and a deep
 ///     product structure is expensive to walk.</item>
-///   <item><b>Explicit parent references (p. 167).</b> A cache must be
+///   <item><b>Explicit parent references (issue 1, p. 166).</b> A cache must be
 ///     invalidated when anything <em>below</em> it changes, which means a modified
 ///     node has to reach its parents. Because components are shared, that
 ///     reference is a <em>list</em> of parents, not a single one.</item>

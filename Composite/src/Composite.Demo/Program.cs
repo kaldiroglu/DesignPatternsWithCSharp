@@ -23,7 +23,7 @@ static void Section(string title)
 var examples = new (string Name, string Group, Action Run)[]
 {
     ("gof-graphics", "GoF Motivation — a graphics editor (p. 163)", GraphicsDemo.Run),
-    ("gof-equipment", "GoF Sample Code — computer equipment (pp. 170-173)", EquipmentDemo.Run),
+    ("gof-equipment", "GoF Sample Code — computer equipment (pp. 170-172)", EquipmentDemo.Run),
     ("bom-problem-right-answers", "THE PROBLEM — a bill of materials WITHOUT Composite", ProblemDemo.RightAnswers),
     ("bom-problem-repeated-walks", "THE PROBLEM — a bill of materials WITHOUT Composite", ProblemDemo.RepeatedWalks),
     ("bom-problem-list-entries", "THE PROBLEM — a bill of materials WITHOUT Composite", ProblemDemo.ListEntries),

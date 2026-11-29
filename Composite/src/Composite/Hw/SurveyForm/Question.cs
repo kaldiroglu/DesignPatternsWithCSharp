@@ -33,7 +33,8 @@ public sealed class Question(string title, bool required) : IFormElement
     /// Refuses, because a question has no children.
     /// </summary>
     /// <remarks>
-    /// GoF's answer to this, under implementation issue 4: a default that fails is the price
+    /// GoF's answer to this, under implementation issue 4 (declaring the child management
+    /// operations), p. 169: a default that fails is the price
     /// of declaring child management on the Component, and the compensation is that the client
     /// never has to test a type. Note that this refusal is a <em>run-time</em> failure — the
     /// call compiles.

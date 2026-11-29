@@ -52,4 +52,14 @@ public class OrgChartTests
         Assert.Throws<ArgumentException>(() => _engineering.Add(_chief));
         Assert.Throws<ArgumentException>(() => _chief.Add(_chief));
     }
+
+    [Fact(DisplayName = "The demo prints the three lines of the sharing trap")]
+    public void DemoPrintsTheSharingTrap()
+    {
+        var printed = Printed.By("Composite.Demo", "hw-org-chart");
+
+        Assert.Contains("headcount now          7  <- Cem counted twice", printed);
+        Assert.Contains("distinct headcount     6  <- the true number", printed);
+        Assert.Contains("total cost now         750000  <- and his salary paid twice", printed);
+    }
 }
