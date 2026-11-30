@@ -75,7 +75,7 @@ public static class GofExamples
     /// GoF's client code for the stream example (Known Uses, p. 184): one chain over a file, one
     /// decorator over a socket.
     /// </summary>
-    public static void StreamSampleCode()
+    public static void StreamKnownUses()
     {
         var file = new StreamSolutions.FileStream();
 

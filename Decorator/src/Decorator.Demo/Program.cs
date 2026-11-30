@@ -52,7 +52,7 @@ public static class Program
         ["gof-visual"] = ("GOF'S EXAMPLES", GofExamples.VisualSolution),
         ["gof-stream-problem"] = ("GOF'S EXAMPLES", GofExamples.StreamProblem),
         ["gof-stream"] = ("GOF'S EXAMPLES", GofExamples.StreamSolution),
-        ["gof-stream-sample-code"] = ("GOF'S EXAMPLES", GofExamples.StreamSampleCode),
+        ["gof-stream-known-uses"] = ("GOF'S EXAMPLES", GofExamples.StreamKnownUses),
         ["io"] = ("THE STANDARD LIBRARY", () => InvoiceStreamDemo.Run())
     };
 

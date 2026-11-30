@@ -127,7 +127,7 @@ The runner accepts: `copypaste`, `flags`, `subclasses`, `classic`, `ordering-log
 `toast-problem-menu`, `toast-problem-cannot-sell`, `toast-problem-combinations`,
 `toast-step-by-step`, `toast-one-expression`, `toast-double-cheese`,
 `toast-promotion-position`, `gof-visual-problem`, `gof-visual`, `gof-stream-problem`,
-`gof-stream`, `gof-stream-sample-code`, `io`. Each entry prints one slide's output.
+`gof-stream`, `gof-stream-known-uses`, `io`. Each entry prints one slide's output.
 
 From the repository root, `~/.dotnet/dotnet build "Design Patterns with CSharp.sln"`
 builds Decorator along with every other pattern.

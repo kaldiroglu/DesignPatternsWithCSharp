@@ -18,7 +18,7 @@ public class SlideRunsTests
     [InlineData("flags-rate-limit", "fourth request  : refused", "limiter counted : 3", "supplier calls  : 9")]
     [InlineData("subclasses", "would take 325 classes")]
     [InlineData("gof-visual", "|hello^|", "|therev|", "|there|#", "||hello||")]
-    [InlineData("gof-stream-sample-code", "file now holds   : 12 3a cafe")]
+    [InlineData("gof-stream-known-uses", "file now holds   : 12 3a cafe")]
     [InlineData("classic", "supplier calls : 2", "log lines      : 4")]
     [InlineData("vendor", "vendor calls: 1 for 2 requests", "log lines   : 2")]
     [InlineData("functional", "supplier calls : 2")]
